@@ -1071,7 +1071,9 @@
       <div class="btn-row" style="margin-top:10px;">
         <button class="btn-ghost" id="rdash-export">Export CSV</button>
         <button class="btn-ghost" id="rdash-refresh">Refresh</button>
+        <button class="btn-ghost" id="rdash-key">Data key</button>
       </div>
+      <p class="status-msg" id="rdash-key-note" style="margin:6px 0 0;"></p>
       <div id="rdash-summary" style="margin-top:14px;"></div>
       <div id="rdash-table" style="margin-top:14px;overflow-x:auto;"></div>
       <h3 style="margin:26px 0 6px;color:var(--navy);">Practice and gain (for the research analysis)</h3>
@@ -1126,10 +1128,10 @@
       <p class="status-msg" id="ract-note"></p>
       <div id="ract-table" style="margin-top:10px;overflow-x:auto;"></div>
       <h3 style="margin:26px 0 6px;color:var(--navy);">Full notes · Teacher’s edition (PDF)</h3>
-      <p class="status-msg" style="margin:0 0 8px;">Your full notes for each chapter, exactly as the students have them, but with the <b>full worked solution under every exercise</b>. Students’ notes and PDFs still show the final answers only. Open a semester and tap a chapter to download.</p>
+      <p class="status-msg" style="margin:0 0 8px;">Your full notes for each chapter, exactly as the students have them, but with the <b>full worked solution under every exercise</b>. Students’ notes and PDFs still show the final answers only. These PDFs are kept in your Google Drive (only teachers you share the folder with can open them).</p>
       <div id="tnotes-list"></div>
       <h3 style="margin:26px 0 6px;color:var(--navy);">Past year papers: questions and answers (PDF)</h3>
-      <p class="status-msg" style="margin:0 0 8px;">Each paper with its questions, an Answer box with full working (and marks for Sections B and C) and an Explanation box after every question. Papers are added one at a time, Semester 1 first. Open a semester and tap a paper to download it.</p>
+      <p class="status-msg" style="margin:0 0 8px;">Each paper with its questions, an Answer box with full working (and marks for Sections B and C) and an Explanation box after every question. Open a semester and tap a paper to open its Google Drive folder (only teachers you share it with can open it).</p>
       <div id="qa-list"></div>
       <h3 style="margin:26px 0 6px;color:var(--navy);">Revision papers: marking schemes (question and answer)</h3>
       <p class="status-msg" style="margin:0 0 8px;">The full marking scheme for each revision paper in the Tests tab: every question with its figure, then the answer. Section A explains why each wrong option is wrong; Sections B and C use MPM mark points. After Section A, students get their score and the full worked solutions for Section A; the Section B and C answers are only here.</p>
@@ -1207,14 +1209,26 @@
   // history) stays local to each device and needs no backend.
   const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzoY3_qHKRYoBoASJUABBaBftHINjsTmkv_TURn65eMtB1xdfEsugn6NZHNWsOP1eMN/exec';
   const GAS_READY = GAS_WEBAPP_URL.indexOf('https://') === 0;
+  // Reading results back from the Google Sheet needs the teacher data key (Apps Script: setupTeacherKey).
+  // It is kept only on teacher devices; students can send their own results but never download anyone's.
+  const TEACHER_KEY_LS = 'physiq-teacher-key';
+  function gasKey(){ try{ return localStorage.getItem(TEACHER_KEY_LS) || ''; }catch(e){ return ''; } }
+  const gasReadUrl = qs => GAS_WEBAPP_URL + '?' + qs + '&k=' + encodeURIComponent(gasKey());
+  // copies of everyone's results that older versions of the app kept on student devices
+  try{ if (!gasKey()) localStorage.removeItem('physiq_test-results__shared'); }catch(e){}
 
   function lsKey(key, isShared){ return 'physiq_' + key + (isShared ? '__shared' : '__local'); }
 
   window.storage = {
     async get(key, isShared){
+      if (isShared && key === 'test-results' && !gasKey()){
+        // student device: only this device's own finished tests
+        let own = '[]'; try{ own = localStorage.getItem('physiq-research-log') || '[]'; }catch(e){}
+        return {value: own};
+      }
       if (isShared && key === 'test-results' && GAS_READY){
         try{
-          const res = await fetch(GAS_WEBAPP_URL + '?action=get&key=' + encodeURIComponent(key));
+          const res = await fetch(gasReadUrl('action=get&key=' + encodeURIComponent(key)));
           const json = await res.json();
           if (json && json.ok){
             localStorage.setItem(lsKey(key, isShared), json.value || '');
@@ -5842,15 +5856,8 @@ const SEM3_BATCH3_CH25 = [
     if (!log.length) return;
     rtResyncing = true;
     try{
-      const res = await fetch(GAS_WEBAPP_URL + '?action=get&key=test-results');
-      const j = await res.json();
-      if (!(j && j.ok)) return;
-      let remote = []; try{ remote = j.value ? JSON.parse(j.value) : []; }catch(e){ return; }
-      const have = new Set(remote.map(rtRecKey));
-      const missing = log.filter(r => !have.has(rtRecKey(r)));
-      if (!missing.length) return;
-      // full list (server copy + missing ones), so this is safe whichever script version is deployed
-      await fetch(GAS_WEBAPP_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({key:'test-results', value: JSON.stringify(remote.concat(missing))})});
+      // only this device's own results; the Apps Script merges them in and never drops existing ones
+      await fetch(GAS_WEBAPP_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({key:'test-results', value: JSON.stringify(log)})});
     }catch(e){} finally { rtResyncing = false; }
   }
   setTimeout(rtResync, 2500);
@@ -5875,7 +5882,16 @@ const SEM3_BATCH3_CH25 = [
 
   async function hasAlreadyTaken(name, type, semester){
     const results = await loadTestResults();
-    return results.some(r => normName(r.name) === normName(name) && r.type === type && resSem(r) === semester);
+    if (results.some(r => normName(r.name) === normName(name) && r.type === type && resSem(r) === semester)) return true;
+    if (GAS_READY && !gasKey()){
+      // students: the Apps Script answers yes/no only
+      try{
+        const res = await fetch(GAS_WEBAPP_URL + '?action=taken&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(type) + '&semester=' + semester);
+        const j = await res.json();
+        if (j && typeof j.taken === 'boolean') return j.taken;
+      }catch(e){}
+    }
+    return false;
   }
 
   function buildResearchQuestions(type, semester){
@@ -6267,9 +6283,27 @@ const SEM3_BATCH3_CH25 = [
     $('#rteacher-lock-card').style.display = 'none';
     $('#rteacher-dash-card').style.display = 'block';
     $('#rteacher-pin').value = ''; $('#rteacher-pin').type = 'password';
+    await ensureTeacherKey(false);
     document.dispatchEvent(new Event('physiq-teacher-unlocked'));
     await renderDashboard();
   });
+
+  // The teacher data key (printed by setupTeacherKey in the Apps Script) is asked once per teacher device.
+  async function ensureTeacherKey(force){
+    const note = $('#rdash-key-note');
+    if (!GAS_READY) return;
+    if (gasKey() && !force){ note.textContent = ''; return; }
+    const k = (window.prompt('Teacher data key (from the Apps Script: run setupTeacherKey, then copy the key from the Execution log). It is saved on this device only.') || '').trim();
+    if (!k){ if (!gasKey()) note.textContent = 'No data key on this device: student results from other devices are not shown. Press "Data key" to enter it.'; return; }
+    try{
+      const res = await fetch(GAS_WEBAPP_URL + '?action=check-key&k=' + encodeURIComponent(k));
+      const j = await res.json();
+      if (!j || !j.ok){ note.textContent = 'That data key was not accepted. Check it in the Apps Script and try again.'; return; }
+    }catch(e){ note.textContent = 'Could not check the key (offline?). It was saved; press Refresh when online.'; }
+    try{ localStorage.setItem(TEACHER_KEY_LS, k); }catch(e){}
+    if (note.textContent.indexOf('saved') < 0) note.textContent = 'Data key saved on this device.';
+  }
+  $('#rdash-key').addEventListener('click', async ()=>{ await ensureTeacherKey(true); await renderDashboard(); });
 
   $('#rdash-refresh').addEventListener('click', renderDashboard);
 
@@ -7211,9 +7245,9 @@ const NOTES_EXTRA = (function(){
   // All attempts: the Google Sheet is authoritative; anything not yet uploaded from this device is added.
   async function ttLoadAll(){
     let remote = null;
-    if (GAS_READY){
+    if (GAS_READY && gasKey()){
       try{
-        const res = await fetch(GAS_WEBAPP_URL + '?action=list-tests');
+        const res = await fetch(gasReadUrl('action=list-tests'));
         const j = await res.json();
         if (j && j.ok && Array.isArray(j.rows)) remote = j.rows;
       }catch(e){}
@@ -7561,7 +7595,7 @@ const NOTES_EXTRA = (function(){
     const ps = revPapers(null);
     box.innerHTML = ps.length ? ps.map(p=>`<details style="border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;">
       <summary style="cursor:pointer;font-weight:700;color:var(--navy);">Semester ${p.sem} · ${escapeHtml(p.title)}</summary>
-      <div class="btn-row" style="margin:8px 0 0;"><a class="btn-primary" style="text-decoration:none;" href="downloads/qa/PhysiQ_Rev_Sem${encodeURIComponent(p.sem)}_${encodeURIComponent(p.id)}.pdf?v=20261120d" download="${escapeHtml(p.title.replace(/[·]/g, '-'))} - Marking scheme.pdf">Download marking scheme (PDF)</a><button class="btn-ghost rev-print" data-key="${p.sem}:${p.id}">Print</button></div>
+      <div class="btn-row" style="margin:8px 0 0;"><a class="btn-primary" style="text-decoration:none;" href="https://drive.google.com/drive/folders/1H3ReNgid6lDKXE8SC38U4j8N5g4hVCXy" target="_blank" rel="noopener">Marking scheme PDFs (Google Drive)</a><button class="btn-ghost rev-print" data-key="${p.sem}:${p.id}">Print</button></div>
       <div class="rev-scheme-body" data-key="${p.sem}:${p.id}"></div></details>`).join('') : '<p class="empty">No revision papers yet.</p>';
     box.querySelectorAll('details').forEach(d=>d.addEventListener('toggle', ()=>{
       const body = d.querySelector('.rev-scheme-body');
@@ -7935,13 +7969,8 @@ const NOTES_EXTRA = (function(){
   const SUB_LS = 'physiq_submissions_doc';
   const SUB_SEED_AT = '2026-11-13T00:00:00.000Z';
   const SUB_SEED = {
+    // the checklist itself lives in the Google Sheet (teacher data key); no student names or marks in this public file
     cells: [
-      ['1','2018','Ng Siqi',53],['1','2020','Ng Siqi',52],['1','2019','Ng Siqi',54,59],['1','2024','Ng Siqi',52],['1','s1-set-a','Ng Siqi',36],['1','2025u1','Ng Siqi',null],['1','2026','Ng Siqi',null],['1','2021','Ng Siqi',54],['1','2022','Ng Siqi',49],['1','2023','Ng Siqi',49],
-      ['1','2021','Loh Jeng Yin Aaron',47],['1','2022','Loh Jeng Yin Aaron',45],['1','s1-set-a','Loh Jeng Yin Aaron',27],
-      ['1','2024','Milashini a/p Ramu',50],['1','2021','Milashini a/p Ramu',51],['1','2022','Milashini a/p Ramu',45],['1','2023','Milashini a/p Ramu',46],['1','thermal','Milashini a/p Ramu',30],['1','2020','Loh Jeng Yin Aaron',46],['1','2023','Loh Jeng Yin Aaron',36,45],['1','thermal','Loh Jeng Yin Aaron',32],
-      ['1','2023','Nur Rabbiha binti Shahrudin',50],['1','s1-set-a','Nur Rabbiha binti Shahrudin',37],['1','thermal','Nur Rabbiha binti Shahrudin',39],['1','2013','Nur Rabbiha binti Shahrudin',55],['1','s1-set-b','Nur Rabbiha binti Shahrudin',37,40],['1','statics','Nur Rabbiha binti Shahrudin',47],['1','s1-set-a','Damia binti Affandi',22],
-      ['1','2025u1','Damia binti Affandi',39],['1','thermal','Damia binti Affandi',9],
-      ['3','s3-2024','Tan Xin Ji',53],['3','s3-2025','Tan Xin Ji',35,45],['3','s3-set-b','Tan Xin Ji',26],['3','s3-set-c','Tan Xin Ji',26]
     ],
     tasks: [['1','c-1112','PhysiQ task 12 Nov: Thermal Physics (Topics 10–12)',null],['1','c-1113','PhysiQ task 13 Nov: Mechanics (Topics 1–9)',null]]
   };
@@ -7968,7 +7997,8 @@ const NOTES_EXTRA = (function(){
   async function subPull(){
     if (!GAS_READY) return false;
     try{
-      const res = await fetch(GAS_WEBAPP_URL + '?action=get&key=' + SUB_KEY);
+      if (!gasKey()) return false;
+      const res = await fetch(gasReadUrl('action=get&key=' + SUB_KEY));
       const j = await res.json();
       if (!j || !j.ok) return false;
       const remote = j.value ? JSON.parse(j.value) : subSeedDoc();
@@ -7984,7 +8014,7 @@ const NOTES_EXTRA = (function(){
     msg.textContent = 'Saving…';
     const ok = await subPull();   // merge in anything saved on another device first
     try{
-      await fetch(GAS_WEBAPP_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({key:SUB_KEY, value: JSON.stringify(subDoc)})});
+      await fetch(GAS_WEBAPP_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({key:SUB_KEY, k: gasKey(), value: JSON.stringify(subDoc)})});
       msg.textContent = ok ? 'Saved to Google Sheet.' : 'Saved. (Google Sheet was slow to answer; it will catch up next time.)';
     }catch(e){ msg.textContent = 'Google Sheet not reachable — saved on this device; it will sync next time.'; }
     renderSubs();
@@ -19462,8 +19492,9 @@ ${nf('dQ', 'dt')} = ${nf('390 × 4.0 × 10⁻⁴ × (100 − 79.6)', '0.10')} [1
       }catch(e){ console.warn('PhysiQ: activity not sent (offline?)', e); }
     }
     async function list(){
-      const res = await fetch(GAS_WEBAPP_URL + '?action=list-activity');
+      const res = await fetch(gasReadUrl('action=list-activity'));
       const json = await res.json();
+      if (json && json.error === 'unauthorized'){ const err = new Error('unauthorized'); err.unauthorized = true; throw err; }
       return json && Array.isArray(json.rows) ? json.rows : null;   // null = the Apps Script has not been updated yet
     }
     // send a fresh summary whenever the app saves one of the watched keys
@@ -19527,7 +19558,7 @@ ${nf('dQ', 'dt')} = ${nf('390 × 4.0 × 10⁻⁴ × (100 − 79.6)', '0.10')} [1
     note.textContent = '';
     let docs = null;
     try{ docs = await ACT.list(); }
-    catch(e){ box.innerHTML = ''; note.textContent = 'Could not reach the Google Sheet. Check the internet connection and press Refresh.'; return; }
+    catch(e){ box.innerHTML = ''; note.textContent = e && e.unauthorized ? 'The teacher data key is missing or wrong. Press "Data key" at the top of the dashboard and enter it.' : 'Could not reach the Google Sheet. Check the internet connection and press Refresh.'; return; }
     if (!docs){
       box.innerHTML = '';
       note.textContent = 'Update the Apps Script (Code.gs) in your Google Sheet and deploy a new version to see student activity here. Students’ work is already being kept in the sheet.';
@@ -19598,7 +19629,10 @@ ${nf('dQ', 'dt')} = ${nf('390 × 4.0 × 10⁻⁴ × (100 − 79.6)', '0.10')} [1
       document.body.appendChild(a); a.click(); a.remove();
     }catch(e){ $('#rdash-csv-text').value = csv; $('#rdash-csv-fallback').style.display = 'block'; }
   }
-  // question-and-answer PDFs (downloads/qa/), one per past year paper, grouped by semester
+  // question-and-answer PDFs, one per past year paper, grouped by semester. They are kept in the teacher's
+  // Google Drive (shared only with teachers), never in this public site.
+  const QA_DRIVE = {1: 'https://drive.google.com/drive/folders/1JrWrYAK4zNGFHIEgMBum4qnhZd-vkaEX',
+    2: 'https://drive.google.com/drive/folders/1PP2Y2vxmRkaruwQJhAG15z4MpZjPRSwR', 3: 'https://drive.google.com/drive/folders/1ETBDP3E09LmvqX1aAVN1s0pCyLyrmNmX'};
   function renderQaList(){
     const box = $('#qa-list'); if (!box) return;
     const sems = [[1, 'Semester 1 (960/1)'], [2, 'Semester 2 (960/2)'], [3, 'Semester 3 (960/3)']];
@@ -19607,21 +19641,15 @@ ${nf('dQ', 'dt')} = ${nf('390 × 4.0 × 10⁻⁴ × (100 − 79.6)', '0.10')} [1
       if (!ps.length) return '';
       return `<details class="qa-sem"><summary>${name} · ${ps.length} papers</summary><div class="qa-links">${ps.map(p => {
         const label = p.label.replace(/ · retyped$/, '');
-        return `<a class="qa-link" href="downloads/qa/PhysiQ_QA_${encodeURIComponent(p.id)}.pdf" download="PhysiQ Q&amp;A - ${escapeHtml(label.replace(/[·]/g, '-'))}.pdf">${escapeHtml(label)}</a>`;
+        return `<a class="qa-link" href="${QA_DRIVE[s]}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
       }).join('')}</div></details>`;
     }).join('') || '<p class="empty">No question-and-answer sets yet.</p>';
   }
-  // teacher's edition of the full notes (downloads/teacher/, built by tools/build_fullnotes_pdf.js <sem> teacher)
+  // teacher's edition of the full notes (built by tools/build_fullnotes_pdf.js <sem> teacher): kept in the
+  // teacher's Google Drive (shared only with teachers), never in this public site
   function renderTeacherNotes(){
-    const box = $('#tnotes-list'); if (!box || !window.PhysiQLessons) return;
-    const L = window.PhysiQLessons.LESSONS, pad = n => String(n).padStart(2, '0');
-    box.innerHTML = [[1, 'Semester 1'], [2, 'Semester 2'], [3, 'Semester 3']].map(([sem, name]) => {
-      const ks = Object.keys(L).filter(k => L[k].sem === String(sem)).sort((a, b) => L[a].chapter - L[b].chapter);
-      return `<details class="qa-sem"><summary>${name} · ${ks.length} chapters</summary><div class="qa-links">
-        <a class="qa-link" href="downloads/teacher/PhysiQ_Teacher_Sem${sem}.pdf" download="Full notes Sem ${sem} - Teacher's edition.pdf"><b>Whole of ${name}</b></a>
-        ${ks.map(k => `<a class="qa-link" href="downloads/teacher/PhysiQ_Teacher_Sem${sem}_Ch${pad(L[k].chapter)}.pdf" download="Chapter ${L[k].chapter} ${escapeHtml(L[k].title)} - Teacher's edition.pdf">Chapter ${L[k].chapter} · ${escapeHtml(L[k].title)}</a>`).join('')}
-      </div></details>`;
-    }).join('');
+    const box = $('#tnotes-list'); if (!box) return;
+    box.innerHTML = `<a class="qa-link" href="https://drive.google.com/drive/folders/1gc9f6t-s6PM7FkQBJQTMt3YfxPoNek80" target="_blank" rel="noopener"><b>Open the teacher's edition folder (Google Drive)</b></a>`;
   }
   function initActivity(){
     renderQaList();

@@ -17,4 +17,18 @@ Sebelum langkah ini selesai, aplikasi tetap berfungsi sepenuhnya (bank soalan, n
 
 ## PIN Dashboard Guru
 
-PIN lalai: `2026` (tukar dalam `index.html`, cari `TEACHER_PIN`).
+PIN disimpan dalam `index.html` sebagai hash (`TEACHER_PIN_HASH`), bukan teks biasa. Gunakan kata laluan yang panjang: hash itu boleh dilihat oleh sesiapa sahaja kerana repo ini awam.
+
+PIN hanya mengunci paparan dashboard. Data pelajar dilindungi oleh **kunci data guru**:
+
+1. Dalam editor Apps Script, pilih `setupTeacherKey` dan klik Run. Salin kunci daripada Execution log.
+2. Deploy -> Manage deployments -> ikon pensel -> New version -> Deploy.
+3. Buka Teacher Dashboard dan masukkan kunci itu sekali bagi setiap peranti guru. Butang **Data key** boleh digunakan untuk menukarnya.
+
+Pelajar hanya boleh menghantar keputusan mereka sendiri dan tidak boleh memuat turun keputusan orang lain.
+
+## Jawapan dan nota edisi guru
+
+PDF soalan dan jawapan, skema kertas ulang kaji dan nota edisi guru disimpan dalam Google Drive guru (folder "STPM Physics Past Year Papers - Answers"), dan **tidak** disimpan dalam repo awam ini. Alat dalam `tools/` masih menghasilkan fail itu ke dalam `downloads/qa/` dan `downloads/teacher/` secara tempatan; kedua-dua folder itu ada dalam `.gitignore`. Muat naik fail baru ke Drive, jangan commit.
+
+Jangan letak nama atau markah pelajar dalam mana-mana fail repo ini.

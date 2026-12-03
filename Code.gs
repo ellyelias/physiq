@@ -1,10 +1,10 @@
 /**
  * PhysiQ backend (pretest/posttest results + chapter/semester test attempts).
  *
- * What this does: receives the student results PhysiQ sends, keeps a running
- * list in this spreadsheet's "Results" sheet, and hands that list back to
- * every student's browser so the Teacher Dashboard stays in sync across
- * devices.
+ * What this does: receives the student results PhysiQ sends and keeps them in
+ * this spreadsheet. Students can only SEND their own results; reading results
+ * back (the Teacher Dashboard) needs the teacher data key, which is kept in
+ * this script's Script Properties and never in index.html (the site is public).
  *
  * SETUP (one-time, about 3 minutes):
  *  1. Create a new Google Sheet (any name, e.g. "PhysiQ Results").
@@ -30,6 +30,12 @@
  *     run authorizeMail once to give permission).
  *   - an "Activity" sheet (one row per student: Section A practice, Learn by chapter, structured
  *     Section B & C questions and past year papers), shown in the Teacher Dashboard.
+ *
+ * UPDATE (teacher data key, Dec 2026): after pasting this version, run
+ * setupTeacherKey once (choose it next to the Run button, press Run). The key it
+ * prints in the Execution log is what you type into the Teacher Dashboard once on
+ * each teacher device. Then redeploy as below. Run setupTeacherKey again at any time
+ * to replace the key (every teacher device then needs the new key).
  *
  * Re-deploying later (after editing this file again): Deploy -> Manage
  * deployments -> pencil icon -> New version -> Deploy. The URL stays the
@@ -253,12 +259,47 @@ function listActivity_() {
   return out;
 }
 
+/* ---- teacher data key: every read, and every write other than a student's own results, needs it ---- */
+
+function teacherKey_() {
+  return PropertiesService.getScriptProperties().getProperty('TEACHER_KEY') || '';
+}
+
+function isTeacher_(k) {
+  var key = teacherKey_();
+  return !!key && !!k && String(k) === key;
+}
+
+// Run this ONCE from the editor (select setupTeacherKey, press Run), then copy the key from the Execution log.
+function setupTeacherKey() {
+  var key = Utilities.getUuid().replace(/-/g, '').substring(0, 20);
+  PropertiesService.getScriptProperties().setProperty('TEACHER_KEY', key);
+  Logger.log('Teacher data key (type this into the PhysiQ Teacher Dashboard): ' + key);
+}
+
+function normName_(n) { return String(n || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+
+// Has this student already sat this pretest/posttest? Answers yes/no only, never the results themselves.
+function hasTaken_(name, type, semester) {
+  var cur = readValue_('test-results');
+  if (!cur) return false;
+  var list = [];
+  try { list = JSON.parse(cur) || []; } catch (e) { return false; }
+  var n = normName_(name), sem = parseInt(semester, 10) || 1;
+  return list.some(function (r) {
+    return normName_(r.name) === n && r.type === type && (parseInt(r.semester, 10) || 1) === sem;
+  });
+}
+
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
+  if (p.action === 'taken') return json_({ ok: true, taken: hasTaken_(p.name, p.type, p.semester) });
+  if (!isTeacher_(p.k)) return json_({ ok: false, error: 'unauthorized' });
+  if (p.action === 'check-key') return json_({ ok: true });
   if (p.action === 'list-tests') return json_({ ok: true, rows: listTests_() });
   if (p.action === 'list-activity') return json_({ ok: true, rows: listActivity_() });
   var key = p.key || 'test-results';
@@ -286,6 +327,8 @@ function doPost(e) {
       refreshResearchTable_(value);
       notifyResearch_(lastAdded_);
     } else {
+      // every other key (e.g. the submissions checklist) is teacher-only
+      if (!isTeacher_(body.k)) return json_({ ok: false, error: 'unauthorized' });
       writeValue_(body.key, value);
     }
     return json_({ ok: true });

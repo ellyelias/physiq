@@ -1,0 +1,4 @@
+# Answer PDFs and teacher editions are kept in the teacher's Google Drive, never in this public repo.
+# The build tools still write them here locally; upload them to Drive instead of committing.
+downloads/qa/
+downloads/teacher/
