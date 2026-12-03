@@ -2,3 +2,7 @@
 # The build tools still write them here locally; upload them to Drive instead of committing.
 downloads/qa/
 downloads/teacher/
+
+# build output and the build tool's packages (see tools/build_site.mjs)
+_site/
+node_modules

@@ -2,6 +2,16 @@
 
 Aplikasi latihan STPM Fizik Semester 1 — bank soalan, nota ringkas setiap topik, dan instrumen kajian tindakan (ujian pra/pos).
 
+## Hak cipta
+
+© 2026 Cikgu Suhaili. Hak cipta terpelihara. Lihat `LICENSE`. Kod dan bahan ini tidak boleh disalin, diubah suai atau diedar semula tanpa kebenaran bertulis.
+
+## Penerbitan laman (GitHub Pages)
+
+Laman diterbitkan oleh `.github/workflows/pages.yml` setiap kali ada push ke `main`. Aliran kerja itu menjalankan `tools/build_site.mjs`, yang mengaburkan (minify) semua kod JavaScript dan meninggalkan `Code.gs`, `tools/`, `README.md` serta folder jawapan daripada laman awam. Kod asal yang mudah dibaca kekal dalam repo ini sahaja.
+
+Tetapan sekali sahaja: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
 ## Setup pangkalan data (sekali sahaja)
 
 Keputusan ujian pra/pos pelajar disegerakkan merentasi peranti melalui Google Sheets (percuma). Lihat arahan penuh dalam `Code.gs`:
