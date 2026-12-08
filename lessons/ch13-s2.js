@@ -214,6 +214,12 @@ ${def('Gauss’s law', `The ${red('total electric flux through a closed surface 
 ${key(`Φ = ∮ <b><i>E</i></b> · d<b><i>A</i></b> = ${fr('<i>Q</i><sub>enclosed</sub>', 'ε<sub>0</sub>')}`, 'the closed surface is called a Gaussian surface; its shape and size do not matter, only the charge inside')}
 ${ul([`A charge <b>outside</b> the closed surface gives zero net flux: every line that enters also leaves.`, `If the net charge inside is zero, the net flux is zero (but the field on the surface need not be zero).`])}
 ${sim('gauss', 'Gauss’s law', 'Change the size of the Gaussian sphere and move the second charge in and out. The flux depends only on the charge inside. Then look at a charged conducting sphere: E and V inside and outside.')}
+<div id="ls-12-vid-gauss">
+${h4('Watch: Electric flux and Gauss’s law')}
+<p>A 3D walk-through of this section: the area vector, flux at θ = 0°, 90° and 180°, Gauss’s law, the field of an infinite plane sheet (<i>E</i> = σ/2ε<sub>0</sub>), two worked examples and an STPM structured question.</p>
+<div class="rl-vid rl-tall"><button type="button" class="rl-play" data-rl-play="mnsgcM1srM0" aria-label="Play video: Electric flux and Gauss’s law"><img src="https://i.ytimg.com/vi/mnsgcM1srM0/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Electric flux and Gauss’s law · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=mnsgcM1srM0" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 ${example('13.3.1', `A uniform field of 2.0 × 10<sup>3</sup> N C<sup>−1</sup> passes through a flat square of side 10 cm. Find the flux through the square when its normal makes (a) 0°, (b) 60°, (c) 90° with the field.`,
   steps([`<i>A</i> = (0.10)<sup>2</sup> = 0.010 m<sup>2</sup>`, `(a) Φ = (2.0 × 10<sup>3</sup>)(0.010) cos 0° = <b>20 N m<sup>2</sup> C<sup>−1</sup></b>`, `(b) Φ = 20 cos 60° = <b>10 N m<sup>2</sup> C<sup>−1</sup></b>`, `(c) Φ = 20 cos 90° = <b>0</b>`]))}
 ${example('13.3.2', `A point charge of +5.0 nC is at the centre of a cube. Find (a) the total flux through the cube, (b) the flux through one face. (c) What is the flux through the cube if the charge is moved outside it?`,
