@@ -252,6 +252,12 @@ ${h4('Derivation')}
 ${eq(`<i>W</i> = −∫<sub>∞</sub><sup><i>r</i></sup> ${fr('<i>kQq</i><sub>0</sub>', '<i>x</i><sup>2</sup>')} d<i>x</i> = <i>kQq</i><sub>0</sub>[${fr('1', '<i>x</i>')}]<sub>∞</sub><sup><i>r</i></sup> = ${fr('<i>kQq</i><sub>0</sub>', '<i>r</i>')} &nbsp; ⇒ &nbsp; <i>V</i> = ${fr('<i>W</i>', '<i>q</i><sub>0</sub>')} = ${fr('<i>kQ</i>', '<i>r</i>')}`)}
 ${ul([`For a positive <i>Q</i>, <i>W</i> is positive: work is done <b>by the external force</b> against the repulsion.`, `For a negative <i>Q</i>, <i>W</i> = −<i>kQq</i><sub>0</sub>/<i>r</i> is negative: the work is done <b>by the electric force</b> (the test charge is attracted).`])}
 ${fig(F.Vr(), 'Figure 13.14: the potential against distance for a positive and a negative point charge.')}
+<div id="ls-12-vid-potential" style="break-inside:avoid;">
+${h4('Watch: Electric potential and equipotential surfaces')}
+<p>A 3D walk-through of this section: electric potential as external work per unit positive charge (<i>V</i> = <i>U</i>/<i>q</i>), the potential of a point charge (<i>V</i> = <i>kQ</i>/<i>r</i>), potential difference and work, <i>E</i> = −d<i>V</i>/d<i>r</i>, equipotential surfaces, two worked examples and an STPM-style structured question.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="7boKsxHFGns" aria-label="Play video: Electric potential and equipotential surfaces"><img src="https://i.ytimg.com/vi/7boKsxHFGns/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Electric potential and equipotential surfaces · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=7boKsxHFGns" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 ${h4('Potential due to several charges')}
 <p>Potential is a scalar: add the potentials from each charge <b>with their signs</b>. <i>V</i> = <i>k</i>(<i>Q</i><sub>1</sub>/<i>r</i><sub>1</sub> + <i>Q</i><sub>2</sub>/<i>r</i><sub>2</sub> + …)</p>
 ${example('13.4.1', `Find the electric potential at a point A, 10 m from a point charge of +5.0 μC, and explain what the answer means.`,
