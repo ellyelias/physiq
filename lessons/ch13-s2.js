@@ -217,8 +217,8 @@ ${sim('gauss', 'Gauss’s law', 'Change the size of the Gaussian sphere and move
 <div id="ls-12-vid-gauss" style="break-inside:avoid;">
 ${h4('Watch: Electric flux and Gauss’s law')}
 <p>A 3D walk-through of this section: the area vector, flux at θ = 0°, 90° and 180°, Gauss’s law, the field of an infinite plane sheet (<i>E</i> = σ/2ε<sub>0</sub>), two worked examples and an STPM structured question.</p>
-<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="mnsgcM1srM0" aria-label="Play video: Electric flux and Gauss’s law"><img src="https://i.ytimg.com/vi/mnsgcM1srM0/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
-<div class="rl-vcap"><span>Electric flux and Gauss’s law · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=mnsgcM1srM0" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="Dvu9UbrVDE4" aria-label="Play video: Electric flux and Gauss’s law"><img src="https://i.ytimg.com/vi/Dvu9UbrVDE4/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Electric flux and Gauss’s law · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=Dvu9UbrVDE4" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
 </div>
 ${example('13.3.1', `A uniform field of 2.0 × 10<sup>3</sup> N C<sup>−1</sup> passes through a flat square of side 10 cm. Find the flux through the square when its normal makes (a) 0°, (b) 60°, (c) 90° with the field.`,
   steps([`<i>A</i> = (0.10)<sup>2</sup> = 0.010 m<sup>2</sup>`, `(a) Φ = (2.0 × 10<sup>3</sup>)(0.010) cos 0° = <b>20 N m<sup>2</sup> C<sup>−1</sup></b>`, `(b) Φ = 20 cos 60° = <b>10 N m<sup>2</sup> C<sup>−1</sup></b>`, `(c) Φ = 20 cos 90° = <b>0</b>`]))}
