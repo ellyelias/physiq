@@ -331,6 +331,12 @@ ${sec('12-rw', 'Real-World Physics: the Burj Khalifa lightning conductor', rw({
   ],
   src: `Sources: <i>Richard Hammond’s BIG</i>, Episode 7 “Tallest Building On Earth” (Discovery, 2020); <i>Top Gear</i> (BBC Studios); The National (UAE); UNSW Sydney. Preview the clip before class. <a href="https://www.youtube.com/watch?v=E0RdTXJaqJs" target="_blank" rel="noopener">youtube.com/watch?v=E0RdTXJaqJs</a>`
 }))}
+<div id="ls-12-vid-carlightning" style="break-inside:avoid;">
+${h4('Physics in Real Life: why are you safe in a car during a lightning storm?')}
+<p>A 3D walk-through to watch after the questions above: why the rubber tyres are not the reason, the free electrons and fixed positive ions in the metal body, how a negative strike adds extra electrons that spread over the outer surface, Gauss’s law and the Faraday cage (<i>E</i> = 0 inside), electron flow versus conventional current, why there is thunder, and how to stay safe.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="li26Ij_iD2Y" aria-label="Play video: Why are you safe in a car during a lightning storm?"><img src="https://i.ytimg.com/vi/li26Ij_iD2Y/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Physics in Real Life: car and lightning · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=li26Ij_iD2Y" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `;
   window.PhysiQLessons.register('LESSON-S2-13', { html: () => S });
 
