@@ -29,7 +29,7 @@
     L(60, 125, 160, 125, 's', '', { d: '3 3', w: 1 }) + L(170, 125, 170, 172, 'k', 'b', { w: 1.2 }) + T(178, 152, 'h', { it: 1, a: 'start' }) + P('M130,55 A40,40 0 0 1 108,49', 'ink', { w: 1.2 }) + T(116, 70, 'θ', { it: 1 }) + T(86, 70, '180 cm', { fs: 11, a: 'end' }) + L(140, 182, 180, 182, 'r', 'e', { w: 2 }) + T(200, 186, '400 cm/s', { fs: 11, a: 'start' }));
 
   const S = `
-${sec('4-1', '4.1 Work and energy', `
+${sec('4-1', '4.1 Work', `
 ${h4('Work done by a constant force')}
 ${def('Work done', `is the ${red('product of the component of the force parallel to the displacement and the magnitude of the displacement')}.`)}
 ${two(key(`<i>W</i> = ${vec('F')} · ${vec('s')} = (<i>F</i> cos θ)<i>s</i>`, '<i>F</i> = magnitude of the constant force, <i>s</i> = magnitude of the displacement, θ = angle between <b>F</b> and <b>s</b>'), fig(F.work()))}
@@ -57,7 +57,7 @@ ${example('4.1.5', `Calculate the work done by the variable force shown in the <
   steps([`Area above the axis (0 to 2.0 m) = ½(2.0)(6.0) = +6.0 J`, `Area below the axis (2.0 to 6.0 m) = ½(4.0)(−6.0) = −12 J`, `Total work = 6.0 − 12 = <b>−6 J</b>`]), fig(F.fs2()))}
 `)}
 
-${sec('4-2', '4.2 Conservation of energy', `
+${sec('4-2', '4.2 Potential energy and kinetic energy', `
 ${def('Energy', `is ${red('the ability to do work')}. Dimension ${dim('M L^2 T^-2')}, unit joule (J), a scalar.`)}
 <p>Two types of <b>mechanical energy</b>: potential energy, <i>U</i>, and kinetic energy, <i>K</i>. Two types of potential energy: gravitational, <i>U</i> = <i>mgh</i>, and elastic (spring), <i>U</i><sub>s</sub> = ½<i>kx</i><sup>2</sup>.</p>
 ${h4('Gravitational potential energy, U')}
@@ -122,7 +122,7 @@ ${exercises('Exercises: conservation of energy', [
   { q: `A 0.50 kg ball is thrown vertically upward with an initial kinetic energy of 80 J. Taking the launch point as the zero of potential energy, find (a) its kinetic and potential energies when it has travelled three-quarters of the way to its maximum height, (b) its speed there.`, a: `(a) <i>K</i> = 20 J, <i>U</i> = 60 J &nbsp; (b) 8.9 m s<sup>−1</sup>` }])}
 `)}
 
-${sec('4-3', '4.3 Power and mechanical efficiency', `
+${sec('4-3', '4.3 Power', `
 ${def('Power', `is the ${red('rate of doing work')} or the ${red('rate of energy transfer')}.`)}
 ${two(key(`<i>P</i><sub>av</sub> = ${fr('Δ<i>W</i>', 'Δ<i>t</i>')} = ${fr('Δ<i>E</i>', 'Δ<i>t</i>')}`, 'Average power'), key(`<i>P</i> = lim<sub style="font-size:.7em">Δ<i>t</i>→0</sub> ${fr('Δ<i>W</i>', 'Δ<i>t</i>')} = ${fr('d<i>W</i>', 'd<i>t</i>')}`, 'Instantaneous power'))}
 ${ul([`Power is a <b>scalar</b>.`, `[<i>P</i>] = ${fr('[Δ<i>W</i>]', '[Δ<i>t</i>]')} = ${fr(dim('M L^2 T^-2'), dim('T'))} = ${dim('M L^2 T^-3')}; unit kg m<sup>2</sup> s<sup>−3</sup> = J s<sup>−1</sup> = watt (W).`])}

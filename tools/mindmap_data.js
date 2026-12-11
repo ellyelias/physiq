@@ -645,11 +645,11 @@ module.exports = K => ({
         ['b', ['**Battery connected:** $V$ constant', '**Isolated:** $Q$ constant']],
       ] },
       { t: 'Dielectrics', c: 'pink', col: 'R', body: [
-        ['svg', K.fig('S2-14.3', 0, 300)],
+        ['svg', K.fig('S2-14.2', 0, 300)],
         ['tbl', [['Insert dielectric', 'Battery on', 'Isolated'], ['$C$', '× $\\varepsilon_r$', '× $\\varepsilon_r$'], ['$Q$', '× $\\varepsilon_r$', 'same'], ['$V$, $E$', 'same', '÷ $\\varepsilon_r$'], ['$U$', '× $\\varepsilon_r$', '÷ $\\varepsilon_r$']]],
       ] },
       { t: 'Series & parallel', c: 'purple', col: 'L', body: [
-        ['svg', K.fig('S2-14.4', 0, 320)],
+        ['svg', K.fig('S2-14.3', 0, 320)],
         ['fs', [r`C_{\parallel} = C_1 + C_2`, r`\dfrac1{C_s} = \dfrac1{C_1} + \dfrac1{C_2}`]],
         ['b', ['Series: **same $Q$**; smaller $C$ takes larger $V$', 'Parallel: **same $V$**; charges add']],
       ] },
@@ -658,7 +658,7 @@ module.exports = K => ({
         ['b', ['$U$ = area under the $V$–$Q$ graph', 'Energy density $u = \\tfrac12\\varepsilon_0E^2$', 'Battery gives $QV$: half stored, half lost as heat', 'Sharing charge: $Q$ conserved, energy lost']],
       ] },
       { t: 'Charging & discharging', c: 'teal', col: 'R', body: [
-        ['svg', K.fig('S2-14.6', 0, 320)],
+        ['svg', K.fig('S2-14.5', 0, 320)],
         ['fs', [r`Q = Q_0e^{-t/RC}`, r`Q = Q_0\left(1 - e^{-t/RC}\right)`]],
         ['b', ['$\\tau = RC$: 37% left (discharge), 63% reached (charge)', '$t_{1/2} = RC\\ln2$', 'Current decays as $I_0e^{-t/RC}$ in **both** cases']],
       ] },
@@ -961,7 +961,7 @@ module.exports = K => ({
         ['p', '$x = A\\cos\\omega t$ if timing starts at an extreme.'],
       ] },
       { t: 'Energy in SHM', c: 'pink', col: 'R', body: [
-        ['svg', K.fig('S3-20.3', 0, 320)],
+        ['svg', K.fig('S3-20.1', 1, 320)],
         ['f', r`E = \tfrac12 m\omega^2A^2 = \tfrac12 kA^2`],
         ['fs', [r`E_k = \tfrac12 m\omega^2(A^2 - x^2)`, r`E_p = \tfrac12 m\omega^2x^2`]],
         ['p', 'Total energy ∝ (amplitude)²; $E_k = E_p$ at $x = A/\\sqrt2$.'],
@@ -972,12 +972,12 @@ module.exports = K => ({
         ['p', 'Springs: parallel $k = k_1 + k_2$; series $\\dfrac1k = \\dfrac1{k_1} + \\dfrac1{k_2}$'],
       ] },
       { t: 'Damped oscillation', c: 'orange', col: 'M', body: [
-        ['svg', K.fig('S3-20.5', 0, 330)],
+        ['svg', K.fig('S3-20.4', 0, 330)],
         ['kv', [['Light', 'oscillates, amplitude decays exponentially'], ['Critical', 'back to equilibrium fastest, no oscillation'], ['Heavy', 'slow return, no oscillation']]],
         ['f', r`A = A_0e^{-bt}`],
       ] },
       { t: 'Forced oscillation & resonance', c: 'teal', col: 'R', body: [
-        ['svg', K.fig('S3-20.6', 0, 320)],
+        ['svg', K.fig('S3-20.5', 0, 320)],
         ['b', ['Forced: oscillates at the **driving** frequency', 'Resonance: $f_{\\text{driver}} = f_0$, maximum amplitude', 'More damping: lower, broader peak, shifted slightly to lower $f$']],
       ] },
     ],

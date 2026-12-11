@@ -74,8 +74,8 @@ ${fig(F.spring(), 'Figure 20.1: (a) spring stretched, the force acts to the left
 ${ul([`The spring has a natural length at which it exerts no force on the mass. The position of the mass at this point is the ${red('equilibrium position')}.`, `If the mass is pulled to the right (spring stretched) or pushed to the left (spring compressed), the spring exerts a force that acts to return it to equilibrium. This is the ${red('restoring force')}.`, `At <i>x</i> = 0 the restoring force is zero, but the mass keeps moving past O because of its <b>inertia</b>.`, `The restoring force is always directed towards the equilibrium position.`])}
 `)}
 
-${sec('19-1', '20.1 Characteristics of simple harmonic motion', `
-${h4('Equation of SHM')}
+${sec('19-1', '20.1 Simple harmonic motion', `
+${h4('Characteristics of SHM: the equation of SHM')}
 <p>By Hooke’s law, the restoring force varies with the displacement <i>x</i> as</p>
 ${key(`<i>F</i> = −<i>kx</i>`, '<i>k</i> = spring constant (N m<sup>−1</sup>), a measure of the stiffness of the spring. The minus sign shows that <i>F</i> is always opposite to the displacement <i>x</i>.')}
 <p>With no friction this is the net force, so by Newton’s second law, <i>F</i> = <i>ma</i>:</p>
@@ -83,10 +83,7 @@ ${steps([`<i>ma</i> = −<i>kx</i>`, `<i>a</i> = ${fr('d<sup>2</sup><i>x</i>', '
 ${key(`<i>a</i> = −${w2}<i>x</i>`, 'ω = angular frequency (rad s<sup>−1</sup>). Acceleration ∝ displacement, and is opposite in direction to the displacement.')}
 ${def('Simple harmonic motion (SHM)', `is the periodic motion of an object in which ${red('the acceleration (and the restoring force) is directly proportional to the displacement from a fixed point (the equilibrium position), and is always directed towards that point')}.`)}
 ${tip(`Whenever a question gives an equation of motion such as d<sup>2</sup><i>x</i>/d<i>t</i><sup>2</sup> + 100<i>x</i> = 0, rewrite it as <i>a</i> = −${w2}<i>x</i> first. Here <i>a</i> = −100<i>x</i>, so ${w2} = 100 and ω = 10 rad s<sup>−1</sup>. Every other SHM quantity follows from ω.`)}
-`)}
-
-${sec('19-2', '20.2 Kinematics of simple harmonic motion', `
-${h4('The reference circle')}
+${h4('Kinematics of SHM: the reference circle')}
 ${def('Reference circle', `is the circle in which a particle moves at constant angular velocity so that ${red('its projection onto a diameter of the circle performs SHM')}.`)}
 ${fig(F.ref(), 'Figure 20.2: P moves anticlockwise round a circle of radius A at constant ω. Its projection Q moves up and down the diameter in SHM.')}
 <p>If OQ = <i>y</i> and θ = ω<i>t</i>, then <i>y</i> = <i>A</i> sin θ, so</p>
@@ -105,11 +102,11 @@ ${h4('Velocity in terms of displacement')}
 ${steps([`<i>x</i> = <i>A</i> sin ω<i>t</i> ⇒ sin ω<i>t</i> = ${fr('<i>x</i>', '<i>A</i>')}`, `sin<sup>2</sup>ω<i>t</i> + cos<sup>2</sup>ω<i>t</i> = 1 ⇒ cos ω<i>t</i> = ±${sq('1 − ' + fr('<i>x</i><sup>2</sup>', '<i>A</i><sup>2</sup>'))}`, `<i>v</i> = <i>A</i>ω cos ω<i>t</i> = ±<i>A</i>ω${sq('1 − ' + fr('<i>x</i><sup>2</sup>', '<i>A</i><sup>2</sup>'))} = ±ω${sq('<i>A</i><sup>2</sup> − <i>x</i><sup>2</sup>')}`])}
 ${key(`<i>v</i> = ±ω${A2x2}`, '± : the particle can pass through the same point <i>x</i> in either direction. At <i>x</i> = 0, <i>v</i> = ±ω<i>A</i> (maximum speed); at <i>x</i> = ±<i>A</i>, <i>v</i> = 0.')}
 ${sim('shm', 'SHM and the reference circle', 'P goes round the circle at constant ω; its shadow Q (and the mass on the spring) moves in SHM. Watch the x–t, v–t and a–t graphs being drawn together. Change the amplitude and the period, and choose whether the clock starts at the equilibrium position or at the maximum displacement.')}
-${example('20.2.1', `A particle vibrates according to the equation <i>y</i> = 4 sin 3<i>t</i>, where <i>y</i> is in metres and <i>t</i> in seconds. Calculate (a) the amplitude, (b) the angular frequency, (c) the frequency, (d) the period, (e) the maximum speed, (f) the maximum magnitude of the acceleration.`,
+${example('20.1.1', `A particle vibrates according to the equation <i>y</i> = 4 sin 3<i>t</i>, where <i>y</i> is in metres and <i>t</i> in seconds. Calculate (a) the amplitude, (b) the angular frequency, (c) the frequency, (d) the period, (e) the maximum speed, (f) the maximum magnitude of the acceleration.`,
   steps([`Compare with <i>y</i> = <i>A</i> sin ω<i>t</i>.`, `(a) <i>A</i> = <b>4 m</b> &nbsp; (b) ω = <b>3 rad s<sup>−1</sup></b>`, `(c) <i>f</i> = ${fr('ω', '2π')} = ${fr('3', '2π')} = <b>0.48 Hz</b> &nbsp; (d) <i>T</i> = ${fr('1', '<i>f</i>')} = <b>2.09 s</b>`, `(e) <i>v</i><sub>max</sub> = <i>A</i>ω = (4)(3) = <b>12 ${ms}</b>`, `(f) <i>a</i><sub>max</sub> = <i>A</i>${w2} = (4)(3)<sup>2</sup> = <b>36 ${ms2}</b>`]))}
-${example('20.2.2', `A 300 g mass at the end of a spring oscillates with an amplitude of 7.0 cm and a frequency of 1.80 Hz. When it is 3.0 cm from its equilibrium position, calculate (a) its speed, (b) the magnitude of its acceleration.`,
+${example('20.1.2', `A 300 g mass at the end of a spring oscillates with an amplitude of 7.0 cm and a frequency of 1.80 Hz. When it is 3.0 cm from its equilibrium position, calculate (a) its speed, (b) the magnitude of its acceleration.`,
   steps([`ω = 2π<i>f</i> = 2π(1.80) = 11.3 rad s<sup>−1</sup>`, `(a) <i>v</i> = ω${A2x2} = 11.3${sq('0.070<sup>2</sup> − 0.030<sup>2</sup>')} = <b>0.71 ${ms}</b>`, `(b) <i>a</i> = ${w2}<i>x</i> = (11.3)<sup>2</sup>(0.030) = <b>3.8 ${ms2}</b>`]))}
-${example('20.2.3', `The equation of motion of a mass at the end of a spring is <i>y</i> = 0.30 cos 0.50<i>t</i> (in metres). Find the displacement, velocity and acceleration of the mass at (a) <i>t</i> = 0, (b) <i>t</i> = 3.0 s.`,
+${example('20.1.3', `The equation of motion of a mass at the end of a spring is <i>y</i> = 0.30 cos 0.50<i>t</i> (in metres). Find the displacement, velocity and acceleration of the mass at (a) <i>t</i> = 0, (b) <i>t</i> = 3.0 s.`,
   steps([`<i>v</i> = ${fr('d<i>y</i>', 'd<i>t</i>')} = −(0.30)(0.50) sin 0.50<i>t</i> = −0.15 sin 0.50<i>t</i>; &nbsp; <i>a</i> = ${fr('d<i>v</i>', 'd<i>t</i>')} = −(0.30)(0.50)<sup>2</sup> cos 0.50<i>t</i> = −0.075 cos 0.50<i>t</i>`, `(a) <i>t</i> = 0: <i>y</i> = <b>0.30 m</b>, <i>v</i> = <b>0</b>, <i>a</i> = <b>−0.075 ${ms2}</b>`, `(b) <i>t</i> = 3.0 s (calculator in radians): <i>y</i> = 0.30 cos 1.5 = <b>0.021 m</b>; <i>v</i> = −0.15 sin 1.5 = <b>−0.15 ${ms}</b>; <i>a</i> = −0.075 cos 1.5 = <b>−5.3 × 10<sup>−3</sup> ${ms2}</b>`]))}
 ${pq('STPM 2023 · Section A · Q2', `A particle undergoes simple harmonic motion with a period of 2.0 s and amplitude 2.4 cm. What is the velocity of the particle when the displacement is 1.2 cm?`, [`6.5 × 10<sup>−2</sup> ${ms}`, `3.8 × 10<sup>−2</sup> ${ms}`, `2.1 × 10<sup>−2</sup> ${ms}`, `1.3 × 10<sup>−2</sup> ${ms}`], 0,
   `<p>ω = 2π/<i>T</i> = π rad s<sup>−1</sup>; <i>v</i> = ω${A2x2} = π${sq('0.024<sup>2</sup> − 0.012<sup>2</sup>')} = 6.5 × 10<sup>−2</sup> ${ms}.</p><p><b>Common mistake:</b> using <i>T</i> as ω, or forgetting to change cm to m.</p>`)}
@@ -121,15 +118,15 @@ ${ul([`When <i>x</i> is at a maximum or a minimum, <i>v</i> = 0 and |<i>a</i>| i
 ${h4('Graphs of velocity and acceleration against displacement')}
 ${fig(F.vx(), 'Figure 20.4: v against x is an ellipse; a against x is a straight line through the origin with gradient −ω².')}
 <p>Since <i>F</i> = <i>ma</i> = −<i>m</i>${w2}<i>x</i>, the graph of restoring force against displacement is also a straight line through the origin. Its gradient has magnitude <i>k</i> = <i>m</i>${w2}.</p>
-${example('20.2.4', `The equation of motion of a particle in SHM is <i>x</i> = 5 sin 3<i>t</i>, where <i>x</i> is in cm. (a) What is its amplitude? (b) Find its period. (c) Find its displacement at <i>t</i> = 0.2 s. (d) Sketch the graph of displacement against time.`,
+${example('20.1.4', `The equation of motion of a particle in SHM is <i>x</i> = 5 sin 3<i>t</i>, where <i>x</i> is in cm. (a) What is its amplitude? (b) Find its period. (c) Find its displacement at <i>t</i> = 0.2 s. (d) Sketch the graph of displacement against time.`,
   steps([`(a) <i>A</i> = <b>5 cm</b>`, `(b) ω = 3 = 2π/<i>T</i> ⇒ <i>T</i> = <b>2.09 s</b>`, `(c) <i>x</i> = 5 sin 3(0.2) = 5 sin 0.6 = <b>2.82 cm</b>`, `(d) a sine curve starting at 0, peak 5 cm at <i>t</i> = 0.52 s, back to 0 at 1.05 s, −5 cm at 1.57 s, 0 at 2.09 s.`]))}
-${example('20.2.5', `The displacement–time graph of an oscillating object is shown. Determine (a) the amplitude, the period and the frequency, (b) the angular frequency, (c) the equation of displacement as a function of time, (d) the equations of velocity and acceleration as functions of time.`,
+${example('20.1.5', `The displacement–time graph of an oscillating object is shown. Determine (a) the amplitude, the period and the frequency, (b) the angular frequency, (c) the equation of displacement as a function of time, (d) the equations of velocity and acceleration as functions of time.`,
   steps([`(a) <i>A</i> = <b>0.3 m</b>, <i>T</i> = <b>0.4 s</b>, <i>f</i> = 1/<i>T</i> = <b>2.5 Hz</b>`, `(b) ω = 2π<i>f</i> = <b>5π rad s<sup>−1</sup></b> (15.7 rad s<sup>−1</sup>)`, `(c) at <i>t</i> = 0, <i>x</i> = 0 and increasing, so <b><i>x</i> = 0.3 sin 5π<i>t</i></b>`, `(d) <i>v</i> = d<i>x</i>/d<i>t</i> = <b>1.5π cos 5π<i>t</i></b> ${ms}; &nbsp; <i>a</i> = d<i>v</i>/d<i>t</i> = <b>−7.5π<sup>2</sup> sin 5π<i>t</i></b> ${ms2}`]), fig(F.ex1()))}
-${example('20.2.6', `The graph shows the force <i>F</i> acting on a particle of mass 2 kg against its displacement <i>x</i>. What type of motion is the particle following? Give a reason. What is its amplitude? Find (i) its angular frequency, (ii) its period, (iii) its maximum speed.`,
+${example('20.1.6', `The graph shows the force <i>F</i> acting on a particle of mass 2 kg against its displacement <i>x</i>. What type of motion is the particle following? Give a reason. What is its amplitude? Find (i) its angular frequency, (ii) its period, (iii) its maximum speed.`,
   steps([`<b>SHM</b>, because the force is directly proportional to the displacement and opposite in direction to it (a straight line through the origin with negative gradient).`, `Amplitude = <b>0.1 m</b>`, `(i) |gradient| = <i>m</i>${w2}: ${fr('20', '0.1')} = 2${w2} ⇒ ω = <b>10 rad s<sup>−1</sup></b>`, `(ii) <i>T</i> = 2π/ω = <b>0.63 s</b> &nbsp; (iii) <i>v</i><sub>max</sub> = <i>A</i>ω = (0.1)(10) = <b>1.0 ${ms}</b>`]), fig(F.ex3()))}
 `)}
 
-${sec('19-3', '20.3 Energy in simple harmonic motion', `
+${sec('19-3', '20.2 Energy in simple harmonic motion', `
 ${h4('Kinetic energy')}
 ${steps([`<i>K</i> = ${half}<i>mv</i><sup>2</sup> &nbsp; and &nbsp; <i>v</i><sup>2</sup> = ${w2}(<i>A</i><sup>2</sup> − <i>x</i><sup>2</sup>)`])}
 ${key(`<i>K</i> = ${half}<i>m</i>${w2}(<i>A</i><sup>2</sup> − <i>x</i><sup>2</sup>)`, 'maximum at <i>x</i> = 0: <i>K</i><sub>max</sub> = ½<i>m</i>ω<sup>2</sup><i>A</i><sup>2</sup>; zero at <i>x</i> = ±<i>A</i>. In terms of time (<i>x</i> = <i>A</i> sin ω<i>t</i>): <i>K</i> = ½<i>m</i>ω<sup>2</sup><i>A</i><sup>2</sup> cos<sup>2</sup> ω<i>t</i>')}
@@ -143,9 +140,9 @@ ${fig(F.energy(), 'Figure 20.5: left, K and U against time (they vary at twice t
 ${table(['<i>t</i>', '<i>x</i>', '<i>K</i>', '<i>U</i>'], [['0', '<i>A</i>', '0', '½<i>kA</i><sup>2</sup>'], ['<i>T</i>/4', '0', '½<i>kA</i><sup>2</sup>', '0'], ['<i>T</i>/2', '−<i>A</i>', '0', '½<i>kA</i><sup>2</sup>'], ['3<i>T</i>/4', '0', '½<i>kA</i><sup>2</sup>', '0'], ['<i>T</i>', '<i>A</i>', '0', '½<i>kA</i><sup>2</sup>']])}
 <p style="font-size:.9em;color:var(--sub)">(This table starts from <i>x</i> = <i>A</i>, i.e. <i>x</i> = <i>A</i> cos ω<i>t</i>.)</p>
 ${table(['Misconception', 'Correct idea'], [['Total energy changes as the object oscillates.', '<i>E</i> = ½<i>m</i>ω<sup>2</sup><i>A</i><sup>2</sup> is constant. Only <i>K</i> and <i>U</i> change.'], ['Kinetic energy is greatest at the extremes.', '<i>K</i> is greatest at <i>x</i> = 0 and zero at <i>x</i> = ±<i>A</i>.'], ['<i>K</i>–<i>t</i> and <i>U</i>–<i>t</i> graphs look like the <i>x</i>–<i>t</i> graph.', 'They vary at twice the frequency of <i>x</i> and are never negative.']])}
-${example('20.3.1', `A 1.0 kg mass vibrates according to <i>y</i> = 0.42 cos 7.4<i>t</i> (<i>y</i> in m, <i>t</i> in s). Determine (a) the amplitude, (b) the frequency, (c) the total energy, (d) the kinetic energy and the potential energy when <i>y</i> = 0.16 m.`,
+${example('20.2.1', `A 1.0 kg mass vibrates according to <i>y</i> = 0.42 cos 7.4<i>t</i> (<i>y</i> in m, <i>t</i> in s). Determine (a) the amplitude, (b) the frequency, (c) the total energy, (d) the kinetic energy and the potential energy when <i>y</i> = 0.16 m.`,
   steps([`(a) <i>A</i> = <b>0.42 m</b> &nbsp; (b) <i>f</i> = ω/2π = 7.4/2π = <b>1.2 Hz</b>`, `(c) <i>E</i> = ½<i>m</i>${w2}<i>A</i><sup>2</sup> = ½(1.0)(7.4)<sup>2</sup>(0.42)<sup>2</sup> = <b>4.8 J</b>`, `(d) <i>v</i> = ω${sq('<i>A</i><sup>2</sup> − <i>y</i><sup>2</sup>')} = 7.4${sq('0.42<sup>2</sup> − 0.16<sup>2</sup>')} = 2.87 ${ms}; <i>K</i> = ½(1.0)(2.87)<sup>2</sup> = <b>4.1 J</b>`, `<i>U</i> = <i>E</i> − <i>K</i> = 4.8 − 4.1 = <b>0.7 J</b>`]))}
-${example('20.3.2', `The displacement–time graph of an oscillating object of mass 0.3 kg is shown. Calculate the total energy (kinetic + potential) of the object.`,
+${example('20.2.2', `The displacement–time graph of an oscillating object of mass 0.3 kg is shown. Calculate the total energy (kinetic + potential) of the object.`,
   steps([`<i>A</i> = 0.2 m, <i>T</i> = 4 s ⇒ ω = 2π/<i>T</i> = π/2 rad s<sup>−1</sup>`, `<i>E</i> = ½<i>m</i>${w2}<i>A</i><sup>2</sup> = ½(0.3)(π/2)<sup>2</sup>(0.2)<sup>2</sup> = <b>0.015 J</b>`]), fig(F.ex2()))}
 ${pq('STPM 2022 · Section A · Q1', `An object of mass 0.10 kg undergoes SHM along the <i>x</i>-axis according to the equation d<sup>2</sup><i>x</i>/d<i>t</i><sup>2</sup> + 100<i>x</i> = 0. If the total energy of the system is 0.0020 J, what is the amplitude of the motion?`, ['0.040 cm', '0.20 cm', '0.40 cm', '2.0 cm'], 3,
   `<p>d<sup>2</sup><i>x</i>/d<i>t</i><sup>2</sup> = −100<i>x</i> ⇒ ${w2} = 100.</p><p><i>A</i><sup>2</sup> = 2<i>E</i>/(<i>m</i>${w2}) = 2(0.0020)/(0.10 × 100) = 4.0 × 10<sup>−4</sup> m<sup>2</sup> ⇒ <i>A</i> = 0.02 m = 2.0 cm.</p>`)}
@@ -159,14 +156,14 @@ ${exercises('Exercises: kinematics and energy of SHM', [
   { q: `The diagram shows a pendulum oscillating between A and C; B is the lowest point. State all the positions where (a) the acceleration is maximum, (b) the acceleration is zero, (c) the speed is maximum, (d) the velocity is zero, (e) the kinetic energy is maximum, (f) the potential energy is maximum.`, f: fig(F.pabc()), a: `(a) A and C &nbsp; (b) B &nbsp; (c) B &nbsp; (d) A and C &nbsp; (e) B &nbsp; (f) A and C` }])}
 `)}
 
-${sec('19-4', '20.4 Systems in simple harmonic motion', `
+${sec('19-4', '20.3 Systems in simple harmonic motion', `
 ${h4('Spring–mass system')}
 ${steps([`Hooke’s law and Newton’s second law: <i>ma</i> = −<i>kx</i> ⇒ <i>a</i> = −${fr('<i>k</i>', '<i>m</i>')}<i>x</i>`, `Compare with <i>a</i> = −${w2}<i>x</i>: ${w2} = ${fr('<i>k</i>', '<i>m</i>')} ⇒ ω = ${sq(fr('<i>k</i>', '<i>m</i>'))}`, `<i>T</i> = ${fr('2π', 'ω')}`])}
 ${key(`<i>T</i> = 2π${sq(fr('<i>m</i>', '<i>k</i>'))}`, 'a larger mass gives a longer period; a stiffer spring (larger <i>k</i>) gives a shorter period. <i>T</i> does not depend on the amplitude.')}
 ${note(`For a <b>vertical</b> spring, gravity only shifts the equilibrium position down by <i>mg</i>/<i>k</i>. The mass oscillates about this new equilibrium with the same period, <i>T</i> = 2π√(<i>m</i>/<i>k</i>). <i>g</i> does not appear in the formula.`)}
-${example('20.4.1', `A mass of 200 g is attached to a horizontal spring on a frictionless surface. The mass is pulled 2.00 cm to the right of its equilibrium position and released. If the spring constant is 100 N m<sup>−1</sup>, find the frequency of oscillation.`,
+${example('20.3.1', `A mass of 200 g is attached to a horizontal spring on a frictionless surface. The mass is pulled 2.00 cm to the right of its equilibrium position and released. If the spring constant is 100 N m<sup>−1</sup>, find the frequency of oscillation.`,
   steps([`${w2} = <i>k</i>/<i>m</i>`, `<i>f</i> = ${fr('1', '2π')}${sq(fr('<i>k</i>', '<i>m</i>'))} = ${fr('1', '2π')}${sq(fr('100', '0.200'))} = <b>3.56 Hz</b> &nbsp; (the 2.00 cm amplitude is not needed)`]))}
-${example('20.4.2', `A 0.50 kg mass is attached to a spring of spring constant 20 N m<sup>−1</sup> and set oscillating. Find the period. What happens to the period if the spring is replaced by one four times as stiff?`,
+${example('20.3.2', `A 0.50 kg mass is attached to a spring of spring constant 20 N m<sup>−1</sup> and set oscillating. Find the period. What happens to the period if the spring is replaced by one four times as stiff?`,
   steps([`<i>T</i> = 2π${sq('0.50/20')} = 2π(0.158) = <b>0.99 s</b>`, `<i>T</i> ∝ 1/√<i>k</i>, so with <i>k</i> = 80 N m<sup>−1</sup> the period <b>halves</b> (0.50 s).`]))}
 ${h4('Simple pendulum')}
 ${fig(F.pend(), 'Figure 20.6: the component mg sin θ along the arc pulls the bob back towards the equilibrium position.')}
@@ -175,13 +172,13 @@ ${key(`<i>T</i> = 2π${sq(fr('<i>l</i>', '<i>g</i>'))}`, 'depends only on the le
 ${table(['', 'Spring–mass system', 'Simple pendulum'], [['Period', '<i>T</i> = 2π√(<i>m</i>/<i>k</i>)', '<i>T</i> = 2π√(<i>l</i>/<i>g</i>)'], ['Depends on', 'mass <i>m</i>, spring constant <i>k</i>', 'length <i>l</i>, gravitational acceleration <i>g</i>'], ['Does not depend on', 'amplitude <i>A</i> (and <i>g</i>)', 'mass of the bob, amplitude (small angles)']])}
 ${tip(`A heavier phone on a spring bounces more slowly, but a heavier pendulum bob swings at exactly the same rate. Always check which system the question describes before you choose the formula. On the Moon (smaller <i>g</i>) a pendulum clock runs slow; a spring–mass system keeps the same period.`)}
 ${sim('shmsys', 'Spring–mass system and simple pendulum', 'Change the mass, spring constant, length and g, and compare the two periods. Change the amplitude too: the period does not change. Try the Moon button.')}
-${example('20.4.3', `A simple pendulum has a length of 1.00 m. Taking <i>g</i> = 9.81 ${ms2}, find its period. What length gives a period of 1.0 s?`,
+${example('20.3.3', `A simple pendulum has a length of 1.00 m. Taking <i>g</i> = 9.81 ${ms2}, find its period. What length gives a period of 1.0 s?`,
   steps([`<i>T</i> = 2π${sq('1.00/9.81')} = <b>2.01 s</b>`, `<i>l</i> = <i>g</i>(<i>T</i>/2π)<sup>2</sup> = 9.81(1.0/2π)<sup>2</sup> = <b>0.25 m</b>`]))}
-${example('20.4.4', `A student uses a simple pendulum of length 80.0 cm to determine <i>g</i>. There are 20 oscillations in 35.9 s. Find (a) the value of <i>g</i>, (b) the period if the experiment is done on the Moon, where the gravitational field strength is 1/6 of that on Earth.`,
+${example('20.3.4', `A student uses a simple pendulum of length 80.0 cm to determine <i>g</i>. There are 20 oscillations in 35.9 s. Find (a) the value of <i>g</i>, (b) the period if the experiment is done on the Moon, where the gravitational field strength is 1/6 of that on Earth.`,
   steps([`<i>T</i> = 35.9/20 = 1.795 s`, `(a) <i>T</i><sup>2</sup> = 4π<sup>2</sup>${fr('<i>l</i>', '<i>g</i>')} ⇒ <i>g</i> = ${fr('4π<sup>2</sup>(0.800)', '(1.795)<sup>2</sup>')} = <b>9.80 ${ms2}</b>`, `(b) <i>T</i><sup>2</sup><i>g</i> = constant: <i>T</i><sup>2</sup>(<i>g</i>/6) = (1.795)<sup>2</sup><i>g</i> ⇒ <i>T</i> = 1.795√6 = <b>4.40 s</b>`]))}
 `)}
 
-${sec('19-5', '20.5 Damped oscillation', `
+${sec('19-5', '20.4 Damped oscillation', `
 ${def('Damping', `is ${red('the decrease in amplitude of an oscillation caused by dissipative forces')} such as friction and air resistance.`)}
 ${ul([`Part of the energy of the system is used to overcome these resistive forces, and is lost as heat.`, `So the amplitude does not stay constant: it decreases gradually (exponentially) until the oscillation stops. Since <i>E</i> ∝ <i>A</i><sup>2</sup>, the energy decreases too.`, `A damped oscillation is therefore not perfect SHM.`])}
 ${fig(F.envelope(), 'Figure 20.7: under damping: the oscillation continues but the amplitude decreases with time.')}
@@ -191,7 +188,7 @@ ${table(['Type', 'What happens', 'Example'], [['<b>Under damping</b> (light damp
 ${sim('damped', 'Damped oscillation', 'Increase the damping from none to under, critical and over damping. Watch the mass, the displacement–time graph and the energy. Critical damping brings the mass back to O fastest without overshooting.')}
 `)}
 
-${sec('19-6', '20.6 Forced oscillation and resonance', `
+${sec('19-6', '20.5 Forced oscillation and resonance', `
 ${table(['Free oscillation', 'Forced oscillation'], [['The system is displaced and released, then left alone: no driving force.', 'A periodic external force (the driving force) acts on the system continuously.'], ['It oscillates at its own <b>natural frequency</b> <i>f</i><sub>0</sub>.', 'After a short time, it oscillates at the <b>driving (forcing) frequency</b> <i>f</i>, not at <i>f</i><sub>0</sub>.'], ['Its amplitude depends only on the energy given at the start (it is damped gradually if there is resistance).', 'Its amplitude depends on how close <i>f</i> is to <i>f</i><sub>0</sub>.']])}
 ${def('Natural frequency', `is ${red('the frequency at which a system oscillates when there is no driving force and no damping')}. For a simple pendulum, <i>f</i><sub>0</sub> = ${fr('1', '2π')}${sq(fr('<i>g</i>', '<i>l</i>'))}.`)}
 ${h4('Barton’s pendulums')}
@@ -210,7 +207,7 @@ ${tip(`Questions often ask for the condition for resonance. Write it as a full s
 `)}
 
 ${sec('19-7', 'Summary', `
-${table(['Subtopic', 'Key results'], [['20.1', '<i>F</i> = −<i>kx</i>; &nbsp; <i>a</i> = −ω<sup>2</sup><i>x</i>'], ['20.2', '<i>x</i> = <i>A</i> sin ω<i>t</i> or <i>A</i> cos ω<i>t</i>; &nbsp; <i>v</i> = ±ω√(<i>A</i><sup>2</sup> − <i>x</i><sup>2</sup>); &nbsp; <i>v</i><sub>max</sub> = ω<i>A</i>; &nbsp; <i>a</i><sub>max</sub> = ω<sup>2</sup><i>A</i>'], ['20.3', '<i>K</i> = ½<i>m</i>ω<sup>2</sup>(<i>A</i><sup>2</sup> − <i>x</i><sup>2</sup>); &nbsp; <i>U</i> = ½<i>m</i>ω<sup>2</sup><i>x</i><sup>2</sup>; &nbsp; <i>E</i> = ½<i>m</i>ω<sup>2</sup><i>A</i><sup>2</sup> (constant)'], ['20.4', '<i>T</i> = 2π√(<i>m</i>/<i>k</i>) (spring–mass); &nbsp; <i>T</i> = 2π√(<i>l</i>/<i>g</i>) (simple pendulum)'], ['20.5', 'amplitude and energy decrease; under, critical and over damping'], ['20.6', 'resonance when the driving frequency = natural frequency']])}
+${table(['Subtopic', 'Key results'], [['20.1', '<i>F</i> = −<i>kx</i>; &nbsp; <i>a</i> = −ω<sup>2</sup><i>x</i>; &nbsp; <i>x</i> = <i>A</i> sin ω<i>t</i> or <i>A</i> cos ω<i>t</i>; &nbsp; <i>v</i> = ±ω√(<i>A</i><sup>2</sup> − <i>x</i><sup>2</sup>); &nbsp; <i>v</i><sub>max</sub> = ω<i>A</i>; &nbsp; <i>a</i><sub>max</sub> = ω<sup>2</sup><i>A</i>'], ['20.2', '<i>K</i> = ½<i>m</i>ω<sup>2</sup>(<i>A</i><sup>2</sup> − <i>x</i><sup>2</sup>); &nbsp; <i>U</i> = ½<i>m</i>ω<sup>2</sup><i>x</i><sup>2</sup>; &nbsp; <i>E</i> = ½<i>m</i>ω<sup>2</sup><i>A</i><sup>2</sup> (constant)'], ['20.3', '<i>T</i> = 2π√(<i>m</i>/<i>k</i>) (spring–mass); &nbsp; <i>T</i> = 2π√(<i>l</i>/<i>g</i>) (simple pendulum)'], ['20.4', 'amplitude and energy decrease; under, critical and over damping'], ['20.5', 'resonance when the driving frequency = natural frequency']])}
 ${ul([`Always match the given equation to <i>a</i> = −ω<sup>2</sup><i>x</i> first to find ω.`, `Keep every quantity in SI units (m, s) before substituting.`, `Use radians on your calculator for sin ω<i>t</i> and cos ω<i>t</i>.`, `<i>T</i> is independent of amplitude in SHM; it is damping that makes the amplitude decrease.`])}
 `)}
 `;
