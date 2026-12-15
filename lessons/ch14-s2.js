@@ -182,6 +182,12 @@ ${h4('Derivation (discharging)')}
 ${steps([`Loop rule with no battery: 0 = <i>IR</i> + ${fr('<i>Q</i>', '<i>C</i>')}, with <i>I</i> = ${fr('d<i>Q</i>', 'd<i>t</i>')} (the charge decreases)`, `${fr('d<i>Q</i>', '<i>Q</i>')} = −${fr('d<i>t</i>', '<i>RC</i>')} &nbsp; ⇒ &nbsp; ln ${fr('<i>Q</i>', '<i>Q</i><sub>0</sub>')} = −${fr('<i>t</i>', '<i>RC</i>')} &nbsp; ⇒ &nbsp; <i>Q</i> = <i>Q</i><sub>0</sub><i>e</i><sup>−<i>t</i>/<i>RC</i></sup>`, `<i>V</i> = <i>Q</i>/<i>C</i> = <i>V</i><sub>0</sub><i>e</i><sup>−<i>t</i>/<i>RC</i></sup>; &nbsp; <i>I</i> = ${fr('d<i>Q</i>', 'd<i>t</i>')} = −<i>I</i><sub>0</sub><i>e</i><sup>−<i>t</i>/<i>RC</i></sup> (minus: opposite direction; use the size in calculations)`])}
 ${key(`<i>Q</i> = <i>Q</i><sub>0</sub><i>e</i><sup>−<i>t</i>/<i>RC</i></sup> &nbsp;&nbsp; <i>V</i> = <i>V</i><sub>0</sub><i>e</i><sup>−<i>t</i>/<i>RC</i></sup> &nbsp;&nbsp; <i>I</i> = <i>I</i><sub>0</sub><i>e</i><sup>−<i>t</i>/<i>RC</i></sup>`, 'discharging')}
 ${fig(F.graphs(true), 'Figure 14.10: discharging. Q, V and I all fall exponentially.')}
+<div id="ls-13-vid-rc" style="break-inside:avoid;">
+${h4('Watch: Charging and discharging a capacitor through a resistor')}
+<p>A 3D animation of this section: how charge flows onto and off the plates through the resistor, and how the charge, the p.d. and the current change with time while the capacitor charges and discharges.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="qSuz0ZJ3lt8" aria-label="Play video: Charging and discharging a capacitor through a resistor"><img src="https://i.ytimg.com/vi/qSuz0ZJ3lt8/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Charging and discharging a capacitor through a resistor · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=qSuz0ZJ3lt8" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 ${h4('Time constant')}
 ${def('Time constant, τ', `of an <i>RC</i> circuit: the ${red('time for the charge (or current) to fall to 1/e (37%) of its initial value')} during discharging. During charging, it is the time for the charge to rise to (1 − 1/e), 63% of its final value.`)}
 ${key(`τ = <i>RC</i>`, 'unit: second (Ω × F = s). A large τ means slow charging and discharging.')}
