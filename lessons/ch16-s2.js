@@ -500,7 +500,8 @@ ${exercises('Exercise: d.c. circuits', [
     function drawVolt(ctx, cw, c, st, v, dt) {
       const yC = 82, xP = 56, xQ = cw - 22, span = xQ - xP;
       const gx = xP + span * 0.2, rgx = xP + span * 0.38, rgw = 40, rmx = xP + span * 0.71, rmw = Math.max(70, span * 0.28);
-      dashBox(ctx, gx - 26, yC - 40, rmx + rmw / 2 + 14 - (gx - 26), 82, c.alone ? 'galvanometer' : 'voltmeter', st === 5);
+      const bxl = Math.max(xP + 24, gx - 44);
+      dashBox(ctx, bxl, yC - 40, rmx + rmw / 2 + 14 - bxl, 82, c.alone ? 'galvanometer' : 'voltmeter', st === 5);
       if (st === 1) glow(ctx, gx - 22, yC - 30, rgx + rgw / 2 - gx + 30, 70);
       if (st === 2) glow(ctx, rmx - rmw / 2 - 8, yC - 14, rmw + 16, 50);
       if (st === 3) glow(ctx, xP - 10, yC - 11, span + 20, 22);
@@ -510,10 +511,15 @@ ${exercises('Exercise: d.c. circuits', [
       gsym(ctx, gx, yC); res(ctx, rgx, yC, rgw); res(ctx, rmx, yC, rmw, c.alone);
       term(ctx, xP, yC); term(ctx, xQ, yC);
       text(ctx, 'P', xP - 10, yC + 5, { a: 'right', b: 1, fs: 13 }); text(ctx, 'Q', xQ + 3, yC - 10, { a: 'center', b: 1, fs: 13 });
-      text(ctx, 'galvanometer', gx, yC + 32, { a: 'center', fs: 11, c: COL.sub });
+      // keep the labels under the parts inside the dashed box
+      const bxr = rmx + rmw / 2 + 14, mw = (s, f) => { ctx.font = f; return ctx.measureText(s).width; };
+      const glw = mw('galvanometer', '11px Inter');
+      text(ctx, 'galvanometer', Math.max(gx, bxl + 8 + glw / 2), yC + 32, { a: 'center', fs: 11, c: COL.sub });
       rt(ctx, 'R_g = 50 Ω', rgx, yC - 14, { a: 'center', fs: 11.5 });
-      if (c.alone) text(ctx, 'multiplier: not connected yet', rmx, yC + 32, { a: 'center', fs: 11, c: COL.sub });
-      else rt(ctx, `multiplier R_m = ${fR(c.Rm)}`, rmx, yC + 32, { a: 'center', fs: 11.5, b: 1 });
+      const mlab = c.alone ? 'multiplier: not connected yet' : `multiplier R_m = ${fR(c.Rm)}`, mlw = c.alone ? mw(mlab, '11px Inter') : mw(mlab.replace('_', ''), '700 11.5px Inter');
+      const mlx = Math.min(rmx, bxr - 8 - mlw / 2);
+      if (c.alone) text(ctx, mlab, mlx, yC + 32, { a: 'center', fs: 11, c: COL.sub });
+      else rt(ctx, mlab, mlx, yC + 32, { a: 'center', fs: 11.5, b: 1 });
       rt(ctx, 'I_g', xP + 6, yC - 10, { it: 1, b: 1, fs: 12.5, c: VIO });
       // the p.d. being measured
       const ya = yC + 62; arrow(ctx, (xP + xQ) / 2, ya, xP + 4, ya, COL.sub, 1.4, 7); arrow(ctx, (xP + xQ) / 2, ya, xQ - 4, ya, COL.sub, 1.4, 7);
