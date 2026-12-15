@@ -116,7 +116,7 @@ ${qs}
       toc: [['ls-13-1', '14.1 Parallel plate capacitors'], ['ls-13-3', '14.2 Dielectrics'], ['ls-13-4', '14.3 Series and parallel'], ['ls-13-5', '14.4 Energy stored'], ['ls-13-6', '14.5 Charging and discharging']] },
     'LESSON-S2-15': { sem: '2', chapter: 15, title: 'Electric Current', topics: ['S2-15.1 Conduction of Electricity', 'S2-15.2 Drift Velocity', 'S2-15.3 Current Density', 'S2-15.4 Electric Conductivity and Resistivity'], sims: 2,
       toc: [['ls-14-1', '15.1 Conduction'], ['ls-14-2', '15.2 Drift velocity'], ['ls-14-3', '15.3 Current density'], ['ls-14-4', '15.4 Conductivity and resistivity']] },
-    'LESSON-S2-16': { sem: '2', chapter: 16, title: 'Direct Current Circuits', topics: ['S2-16.1 Internal Resistance', "S2-16.2 Kirchhoff's Laws", 'S2-16.3 Potential Divider', 'S2-16.4 Potentiometer and Wheatstone Bridge'], sims: 3,
+    'LESSON-S2-16': { sem: '2', chapter: 16, title: 'Direct Current Circuits', topics: ['S2-16.1 Internal Resistance', "S2-16.2 Kirchhoff's Laws", 'S2-16.3 Potential Divider', 'S2-16.4 Potentiometer and Wheatstone Bridge'], sims: 4,
       toc: [['ls-15-1', '16.1 E.m.f. and internal resistance'], ['ls-15-2', "16.2 Kirchhoff's laws"], ['ls-15-3', '16.3 Potential divider'], ['ls-15-4', '16.4 Potentiometer and bridge']] },
     'LESSON-S2-17': { sem: '2', chapter: 17, title: 'Magnetic Fields', topics: ['S2-17.1 Concept of a Magnetic Field', 'S2-17.2 Force on a Moving Charge', 'S2-17.3 Force on a Current-Carrying Conductor', 'S2-17.4 Magnetic Fields Due to Currents', 'S2-17.5 Force Between Two Current-Carrying Conductors', 'S2-17.6 Determination of the Ratio e/m', 'S2-17.7 Hall Effect'], sims: 5,
       toc: [['ls-16-1', '17.1 Magnetic field'], ['ls-16-2', '17.2 Force on a moving charge'], ['ls-16-3', '17.3 Force on a conductor'], ['ls-16-4', '17.4 Fields due to currents'], ['ls-16-5', '17.5 Parallel conductors'], ['ls-16-6', '17.6 e/m'], ['ls-16-7', '17.7 Hall effect']] },
@@ -129,7 +129,7 @@ ${qs}
   };
   Object.values(LESSONS).forEach(L0 => { L0.label = 'Full notes · Cikgu Suhaili'; });
   const BODY = {}, loading = {};
-  const VER = '20261216a';
+  const VER = '20261216b';
   function register(k, o) { BODY[k] = o; }
   function load(k, done) {
     if (BODY[k]) return done();

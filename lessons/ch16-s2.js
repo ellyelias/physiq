@@ -130,6 +130,7 @@ ${two(`<p><b>Ammeter: shunt</b></p>${ul([`A small resistance <i>R</i><sub>s</sub
   `<p><b>Voltmeter: multiplier</b></p>${ul([`A large resistance <i>R</i><sub>m</sub> is connected in <b>series</b> with the galvanometer.`, `At full scale: <i>V</i> = <i>I</i><sub>g</sub>(<i>R</i><sub>g</sub> + <i>R</i><sub>m</sub>)`])}${key(`<i>R</i><sub>m</sub> = ${fr('<i>V</i>', '<i>I</i><sub>g</sub>')} − <i>R</i><sub>g</sub>`, 'a voltmeter should have a very large resistance')}`)}
 ${example('16.3.3', `A galvanometer of resistance 50 Ω gives full-scale deflection for 1.0 mA. How can it be converted into (a) an ammeter reading up to 1.0 A, (b) a voltmeter reading up to 10 V?`,
   steps([`(a) <i>R</i><sub>s</sub> = ${fr('(1.0 × 10<sup>−3</sup>)(50)', '1.0 − 0.0010')} = <b>0.050 Ω</b>, connected in parallel`, `(b) <i>R</i><sub>m</sub> = ${fr('10', '1.0 × 10<sup>−3</sup>')} − 50 = <b>9950 Ω</b>, connected in series`]))}
+${sim('meterconv', 'Galvanometer to ammeter or voltmeter', 'Watch the current divide at the shunt and the p.d. drop across the multiplier. Step through the explanation, change the full-scale reading, and see how the shunt or multiplier resistance changes.')}
 `)}
 
 ${sec('15-4', '16.4 Potentiometer and Wheatstone bridge', `
@@ -275,5 +276,279 @@ ${exercises('Exercise: d.c. circuits', [
     }
     new ResizeObserver(() => draw()).observe(root);
     draw();
+  });
+  // ---------- 4. galvanometer converted to an ammeter (shunt) or a voltmeter (multiplier) ----------
+  window.PhysiQSims.add('meterconv', function (root) {
+    const { COL, el, slider, button, canvas, arrow, text, loop, readouts } = window.PhysiQSims.U;
+    const fr = window.PhysiQLessons.H.fr;
+    const Rg = 50, Ig = 1.0e-3; // the same galvanometer as Example 16.3.3
+    const RANGES = { amm: [0.01, 0.1, 1, 5], volt: [1, 5, 10, 50] };
+    const S = { m: 'amm', r: { amm: 1, volt: 10 }, p: 0.8, play: true, step: 1, nd: 0 };
+    const D = { in: 0, top: 0, bot: 0, out: 0, v: 0 };
+    const LIME = 'rgba(213,220,59,.55)', VIO = COL.v, ORA = COL.o;
+
+    // ---------- number formatting ----------
+    const sig = (x, n = 3) => { if (!x) return '0'; const d = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x) + 1e-15))); return x.toFixed(Math.min(d, 6)); };
+    const fA = x => Math.abs(x) < 1 ? sig(x * 1e3) + ' mA' : sig(x) + ' A';
+    const fV = x => sig(x) + ' V';
+    const fR = x => sig(x) + ' Ω';
+    const fRange = x => S.m === 'amm' ? (x < 1 ? +(x * 1e3).toFixed(3) + ' mA' : +x.toFixed(3) + ' A') : +x.toFixed(3) + ' V';
+    const sci = x => { const e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e); return e === 0 ? sig(x, 2) : `${m.toFixed(1)} × 10<sup>${e < 0 ? '−' + -e : e}</sup>`; };
+    const ii = (a, b) => `<i>${a}</i><sub>${b}</sub>`;
+
+    // ---------- controls ----------
+    const pre = el('div', 'sm-row sm-pre'); root.appendChild(pre);
+    const modes = [['amm', 'Ammeter: add a shunt'], ['volt', 'Voltmeter: add a multiplier']];
+    const mchips = modes.map(([k, n]) => { const b = button(pre, n, 'sm-chip' + (k === S.m ? ' on' : ''), () => { S.m = k; mchips.forEach(x => x.classList.toggle('on', x === b)); S.step = 1; S.nd = 0; buildRanges(); setLabel(); showStep(); draw(); }); return b; });
+    const rrow = el('div', 'sm-row sm-pre'); root.appendChild(rrow);
+    function buildRanges() {
+      rrow.innerHTML = '<span class="sm-mc-l">Full-scale reading wanted:</span>';
+      RANGES[S.m].forEach(v => { const b = button(rrow, '0 – ' + fRange(v), 'sm-chip' + (v === S.r[S.m] ? ' on' : ''), () => { S.r[S.m] = v; rrow.querySelectorAll('.sm-chip').forEach(x => x.classList.toggle('on', x === b)); showStep(); draw(); }); });
+    }
+    const cv = canvas(root);
+    const bar = el('div', 'sm-row sm-bar'); root.appendChild(bar);
+    const playB = button(bar, '❚❚ Pause', 'sm-main', () => { S.play = !S.play; playB.textContent = S.play ? '❚❚ Pause' : '▶ Play'; });
+    const sl = slider(bar, '', 0, 100, 1, S.p * 100, '% of full scale', v => { S.p = v / 100; showStep(); });
+    const slLab = bar.querySelector('.sm-sl-l');
+    const setLabel = () => { slLab.innerHTML = S.m === 'amm' ? 'current being measured' : 'p.d. being measured'; };
+    const stepBox = el('div', 'sm-mc-step'); root.appendChild(stepBox);
+    const ro = readouts(root);
+    void sl;
+
+    // ---------- the physics ----------
+    function calc() {
+      const alone = S.step === 1, full = S.r[S.m], p = S.p, ig = p * Ig;
+      if (S.m === 'amm') {
+        const Rs = Ig * Rg / (full - Ig), I = alone ? ig : p * full;
+        return { alone, full, Rs, I, ig, ish: I - ig, Vab: ig * Rg, RA: Rg * Rs / (Rg + Rs) };
+      }
+      const Rm = full / Ig - Rg, VG = ig * Rg, VRm = alone ? 0 : ig * Rm;
+      return { alone, full, Rm, ig, VG, VRm, V: VG + VRm, RV: Rg + Rm };
+    }
+
+    // ---------- the explanation, one step at a time ----------
+    function stepsFor(k) {
+      if (S.m === 'amm') {
+        const full = S.r.amm, Rs = Ig * Rg / (full - Ig), RA = Rg * Rs / (Rg + Rs);
+        return [
+          `<b>The galvanometer on its own.</b> Its coil has resistance ${ii('R', 'g')} = 50 Ω, and the needle reaches full scale when a current of only ${ii('I', 'g')} = 1.0 mA flows. A larger current would damage it.`,
+          `<b>Connect a shunt.</b> A <b>small</b> resistance ${ii('R', 's')} is connected in <b>parallel</b> with the galvanometer.`,
+          `<b>The current divides at A.</b> Only ${ii('I', 'g')} flows through the galvanometer. The rest, <i>I</i> − ${ii('I', 'g')}, flows through the shunt, so most of the current bypasses the galvanometer.`,
+          `<b>Same p.d. across both.</b> The galvanometer and the shunt are in parallel between A and B, so the p.d. across them is the same:<div class="sm-mc-eq">${ii('I', 'g')}${ii('R', 'g')} = (<i>I</i> − ${ii('I', 'g')})${ii('R', 's')} &nbsp;⇒&nbsp; ${ii('R', 's')} = ${fr(ii('I', 'g') + ii('R', 'g'), '<i>I</i> − ' + ii('I', 'g'))} = ${fr('(1.0 × 10<sup>−3</sup>)(50)', sig(full, 3) + ' − 1.0 × 10<sup>−3</sup>')} = <b>${fR(Rs)}</b></div>`,
+          `<b>The result: an ammeter.</b> Full scale now means <i>I</i> = ${fRange(full)}, so the scale is re-marked. The ammeter's resistance, ${fr(ii('R', 'g') + ii('R', 's'), ii('R', 'g') + ' + ' + ii('R', 's'))} = ${fR(RA)}, is even smaller than ${ii('R', 's')}, so connecting it in <b>series</b> hardly changes the current it measures.`][k - 1];
+      }
+      const full = S.r.volt, Rm = full / Ig - Rg;
+      return [
+        `<b>The galvanometer on its own.</b> Full scale needs a current of only ${ii('I', 'g')} = 1.0 mA, which means a p.d. of only ${ii('I', 'g')}${ii('R', 'g')} = (1.0 × 10<sup>−3</sup>)(50) = 0.050 V across it.`,
+        `<b>Connect a multiplier.</b> A <b>large</b> resistance ${ii('R', 'm')} is connected in <b>series</b> with the galvanometer.`,
+        `<b>Same current through both.</b> The meter is connected in parallel across the p.d. <i>V</i> being measured. Being in series, the galvanometer and the multiplier carry the same current ${ii('I', 'g')}.`,
+        `<b>The p.d. divides.</b> Most of <i>V</i> drops across the multiplier; the galvanometer takes only ${ii('I', 'g')}${ii('R', 'g')}. At full scale:<div class="sm-mc-eq"><i>V</i> = ${ii('I', 'g')}(${ii('R', 'g')} + ${ii('R', 'm')}) &nbsp;⇒&nbsp; ${ii('R', 'm')} = ${fr('<i>V</i>', ii('I', 'g'))} − ${ii('R', 'g')} = ${fr(sig(full, 2), '1.0 × 10<sup>−3</sup>')} − 50 = <b>${fR(Rm)}</b></div>`,
+        `<b>The result: a voltmeter.</b> Full scale now means <i>V</i> = ${fRange(full)}, so the scale is re-marked. The voltmeter's resistance, ${ii('R', 'g')} + ${ii('R', 'm')} = ${fR(Rg + Rm)}, is large, so connecting it in <b>parallel</b> draws only a small current (at most ${ii('I', 'g')} = 1.0 mA) and hardly changes the p.d. it measures.`][k - 1];
+    }
+    function showStep() {
+      stepBox.innerHTML = `<div class="sm-mc-sh"><span class="sm-mc-n">Step ${S.step} of 5</span><span class="sm-mc-b"></span></div><div class="sm-mc-t">${stepsFor(S.step)}</div>`;
+      const b = stepBox.querySelector('.sm-mc-b');
+      const back = button(b, '← Back', '', () => { if (S.step > 1) { S.step--; showStep(); draw(); } }); back.disabled = S.step === 1;
+      const next = button(b, S.step === 5 ? '↺ Start again' : 'Next step →', 'sm-main', () => { S.step = S.step === 5 ? 1 : S.step + 1; showStep(); draw(); });
+      void next;
+      const c = calc();
+      if (S.m === 'amm') ro([
+        ['full scale', c.alone ? '1.0 mA (galvanometer alone)' : '0 – ' + fRange(c.full), 'hl'],
+        [`shunt ${ii('R', 's')}`, c.alone ? 'not connected yet' : fR(c.Rs) + ', in parallel', 'hl'],
+        ['current measured <i>I</i>', fA(c.I)],
+        [`through G, ${ii('I', 'g')}`, fA(c.ig), 'v'],
+        [`through the shunt, <i>I</i> − ${ii('I', 'g')}`, c.alone ? '0' : fA(c.ish), 'o'],
+        ['p.d. across G (and the shunt)', fV(c.Vab)],
+        ['resistance of the meter', fR(c.alone ? Rg : c.RA)]]);
+      else ro([
+        ['full scale', c.alone ? '0.050 V (galvanometer alone)' : '0 – ' + fRange(c.full), 'hl'],
+        [`multiplier ${ii('R', 'm')}`, c.alone ? 'not connected yet' : fR(c.Rm) + ', in series', 'hl'],
+        ['p.d. measured <i>V</i>', fV(c.V)],
+        [`current ${ii('I', 'g')} (same in G and ${ii('R', 'm')})`, fA(c.ig)],
+        [`p.d. across G, ${ii('I', 'g')}${ii('R', 'g')}`, fV(c.VG), 'v'],
+        [`p.d. across the multiplier`, c.alone ? '0' : fV(c.VRm), 'o'],
+        ['resistance of the meter', fR(c.alone ? Rg : c.RV)]]);
+    }
+
+    // ---------- canvas helpers ----------
+    // text with subscripts: "R_g" or "R_{sh}"; returns its width
+    function rt(ctx, s, x, y, o = {}) {
+      const fs = o.fs || 12, font = sz => `${o.b ? '700 ' : ''}${o.it ? 'italic ' : ''}${sz}px Inter, "Segoe UI", sans-serif`;
+      const parts = []; let i = 0;
+      while (i < s.length) {
+        if (s[i] === '_') { let sub; if (s[i + 1] === '{') { const j = s.indexOf('}', i); sub = s.slice(i + 2, j); i = j + 1; } else { sub = s[i + 1]; i += 2; } parts.push([sub, 1]); }
+        else { let j = i; while (j < s.length && s[j] !== '_') j++; parts.push([s.slice(i, j), 0]); i = j; }
+      }
+      let wd = 0; parts.forEach(pt => { ctx.font = font(pt[1] ? fs * 0.74 : fs); pt[2] = ctx.measureText(pt[0]).width; wd += pt[2]; });
+      let cx = o.a === 'center' ? x - wd / 2 : o.a === 'right' ? x - wd : x;
+      ctx.fillStyle = o.c || COL.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      parts.forEach(pt => { ctx.font = font(pt[1] ? fs * 0.74 : fs); ctx.fillText(pt[0], cx, y + (pt[1] ? fs * 0.3 : 0)); cx += pt[2]; });
+      return wd;
+    }
+    function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function glow(ctx, x, y, w, h) { rr(ctx, x, y, w, h, 10); ctx.fillStyle = LIME; ctx.fill(); }
+    function wire(ctx, pts, faded) { ctx.strokeStyle = faded ? 'rgba(28,34,48,.25)' : COL.ink; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(faded ? [5, 4] : []); ctx.beginPath(); pts.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); ctx.setLineDash([]); }
+    function res(ctx, cx, cy, w, faded) { ctx.fillStyle = '#fff'; ctx.fillRect(cx - w / 2, cy - 7, w, 14); ctx.strokeStyle = faded ? 'rgba(28,34,48,.3)' : COL.ink; ctx.lineWidth = 1.8; ctx.setLineDash(faded ? [4, 3] : []); ctx.strokeRect(cx - w / 2, cy - 7, w, 14); ctx.setLineDash([]); }
+    function gsym(ctx, cx, cy) { ctx.beginPath(); ctx.arc(cx, cy, 16, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.8; ctx.stroke(); text(ctx, 'G', cx, cy + 5, { a: 'center', b: 1, fs: 14 }); }
+    function node(ctx, x, y) { ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 7); ctx.fillStyle = COL.ink; ctx.fill(); }
+    function term(ctx, x, y) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.6; ctx.stroke(); }
+    const plen = pts => { let L = 0; for (let k = 1; k < pts.length; k++) L += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); return L; };
+    function at(pts, s) {
+      for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (s <= L) return [a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L]; s -= L; }
+      return pts[pts.length - 1];
+    }
+    const SP = 22; // spacing of the moving charges
+    // skip: [x, y] of the galvanometer symbol, so the moving charges do not hide the letter G
+    function dots(ctx, pts, dist, col, skip) {
+      const L = plen(pts);
+      for (let s = dist % SP; s < L; s += SP) { const q = at(pts, s); if (skip && Math.hypot(q[0] - skip[0], q[1] - skip[1]) < 17) continue; ctx.beginPath(); ctx.arc(q[0], q[1], 3.3, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+    function dashBox(ctx, x, y, w, h, label, hl) {
+      if (hl) glow(ctx, x - 4, y - 4, w + 8, h + 8);
+      ctx.strokeStyle = COL.sub; ctx.lineWidth = 1.3; ctx.setLineDash([6, 4]); rr(ctx, x, y, w, h, 8); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = '700 11px Inter, "Segoe UI", sans-serif'; const tw = ctx.measureText(label).width;
+      ctx.fillStyle = hl ? '#E4E98D' : '#F7F8F0'; ctx.fillRect(x + 10, y - 8, tw + 10, 14); text(ctx, label, x + 15, y + 3, { b: 1, fs: 11, c: COL.sub });
+    }
+
+    // the meter face: the galvanometer's own scale (inside, grey) and the re-marked scale (outside)
+    function face(ctx, cx, cy, R, c) {
+      rr(ctx, cx - R - 26, cy - R - 40, 2 * R + 52, R + 98, 14); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#DDD5C2'; ctx.lineWidth = 1.2; ctx.stroke();
+      text(ctx, c.alone ? 'galvanometer scale' : 'scale re-marked', cx, cy - R - 24, { a: 'center', b: 1, fs: 12, c: COL.sub });
+      const a0 = Math.PI + 0.42, a1 = 2 * Math.PI - 0.42, full = c.full;
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1); ctx.stroke();
+      for (let k = 0; k <= 10; k++) {
+        const a = a0 + (a1 - a0) * k / 10, big = k % 2 === 0, r1 = R - (big ? 10 : 6);
+        ctx.beginPath(); ctx.moveTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); ctx.lineTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)); ctx.lineWidth = big ? 1.6 : 1; ctx.stroke();
+        if (!big) continue;
+        const gv = (k / 10).toFixed(1);
+        text(ctx, gv, cx + (R - 22) * Math.cos(a), cy + (R - 22) * Math.sin(a) + 4, { a: 'center', fs: c.alone ? 11 : 9.5, b: c.alone ? 1 : 0, c: c.alone ? COL.ink : COL.sub });
+        if (!c.alone) {
+          let v = full * k / 10, lab;
+          if (S.m === 'amm' && full < 1) lab = +(v * 1e3).toFixed(2) + ''; else lab = +v.toFixed(2) + '';
+          text(ctx, lab, cx + (R + 12) * Math.cos(a), cy + (R + 12) * Math.sin(a) + 4, { a: 'center', fs: 11, b: 1, c: S.m === 'amm' ? ORA : VIO });
+        }
+      }
+      const unit = c.alone ? 'mA' : S.m === 'amm' ? (full < 1 ? 'mA' : 'A') : 'V';
+      text(ctx, unit, cx + R * 0.62, cy - 6, { a: 'center', fs: 12, b: 1, c: c.alone ? COL.ink : S.m === 'amm' ? ORA : VIO });
+      if (!c.alone) text(ctx, 'mA', cx - R * 0.62, cy - 6, { a: 'center', fs: 9.5, c: COL.sub });
+      const a = a0 + (a1 - a0) * S.nd;
+      ctx.strokeStyle = COL.r; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + (R - 4) * Math.cos(a), cy + (R - 4) * Math.sin(a)); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fillStyle = COL.ink; ctx.fill();
+      const reading = S.m === 'amm' ? fA(c.I) : fV(c.V);
+      text(ctx, 'reading: ' + reading, cx, cy + 26, { a: 'center', b: 1, fs: 14, c: c.alone ? COL.ink : S.m === 'amm' ? ORA : VIO });
+      rt(ctx, `current in G: I_g = ${fA(c.ig)}`, cx, cy + 46, { a: 'center', fs: 11, c: COL.sub });
+    }
+
+    // ---------- drawing ----------
+    function draw() {
+      const W0 = Math.max(240, root.clientWidth || 600), narrow = W0 < 620, H = narrow ? 560 : 360;
+      const ctx = cv.ctx, { w, h } = cv.size(0, H, H);
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#F7F8F0'; ctx.fillRect(0, 0, w, h);
+      const cw = narrow ? w : Math.round(w * 0.64), c = calc(), st = S.step;
+      // dots move at a rate set by the current; the galvanometer path is drawn faster than real when its share is tiny
+      const v = 90 * S.p, adv = S.adv || 0; S.adv = 0;
+      if (S.m === 'amm') drawAmm(ctx, cw, c, st, v, adv); else drawVolt(ctx, cw, c, st, v, adv);
+      // the meter face
+      const R = narrow ? Math.min(w / 2 - 50, 84) : Math.min((w - cw) / 2 - 34, 84);
+      if (narrow) face(ctx, w / 2, 360 + R + 40, R, c); else face(ctx, cw + (w - cw) / 2, 160, R, c);
+    }
+    function drawAmm(ctx, cw, c, st, v, dt) {
+      const yM = 110, yT = 66, yB = 154, xL = 14, xA = Math.round(cw * 0.2), xB = Math.round(cw * 0.8), xR = cw - 14, span = xB - xA;
+      const gx = xA + span * 0.28, rgx = xA + span * 0.68, rsx = (xA + xB) / 2, rsw = Math.min(70, span * 0.3);
+      const share = c.alone ? 1 : Ig / c.full, vis = c.alone ? 1 : Math.max(share, 0.08);
+      dashBox(ctx, xA - 18, yT - 40, span + 36, yB - yT + 76, c.alone ? 'galvanometer' : 'ammeter', st === 5);
+      if (st === 1) glow(ctx, gx - 24, yT - 34, rgx - gx + 54, 52);
+      if (st === 2) glow(ctx, rsx - rsw / 2 - 10, yB - 16, rsw + 20, 52);
+      if (st === 3) glow(ctx, xA - 14, yT - 22, 54, yB - yT + 44);
+      if (st === 4) glow(ctx, xA + 20, yM - 22, span - 40, 46);
+      const pin = [[xL, yM], [xA, yM]], ptop = [[xA, yM], [xA, yT], [xB, yT], [xB, yM]], pbot = [[xA, yM], [xA, yB], [xB, yB], [xB, yM]], pout = [[xB, yM], [xR, yM]];
+      wire(ctx, pin); wire(ctx, ptop); wire(ctx, pout); wire(ctx, pbot, c.alone);
+      gsym(ctx, gx, yT); res(ctx, rgx, yT, 44); res(ctx, rsx, yB, rsw, c.alone);
+      node(ctx, xA, yM); node(ctx, xB, yM);
+      text(ctx, 'A', xA - 7, yM - 8, { a: 'right', b: 1, fs: 13 }); text(ctx, 'B', xB + 7, yM - 8, { b: 1, fs: 13 });
+      text(ctx, 'galvanometer', gx, yT - 24, { a: 'center', fs: 11, c: COL.sub });
+      rt(ctx, 'R_g = 50 Ω', rgx, yT - 14, { a: 'center', fs: 11.5 });
+      if (c.alone) text(ctx, 'shunt: not connected yet', rsx, yB + 26, { a: 'center', fs: 11, c: COL.sub });
+      else rt(ctx, `shunt R_s = ${fR(c.Rs)}`, rsx, yB + 26, { a: 'center', fs: 11.5, b: 1 });
+      // current labels
+      arrow(ctx, xL + 4, yM - 14, Math.min(xA - 22, xL + 44), yM - 14, ORA, 2, 7); rt(ctx, 'I', xL + 4, yM - 22, { it: 1, b: 1, fs: 13, c: ORA });
+      arrow(ctx, xB + 22, yM - 14, Math.min(xR - 2, xB + 60), yM - 14, ORA, 2, 7); rt(ctx, 'I', xB + 24, yM - 22, { it: 1, b: 1, fs: 13, c: ORA });
+      rt(ctx, 'I_g', xA + 8, yT - 8, { it: 1, b: 1, fs: 12.5, c: VIO });
+      if (!c.alone) rt(ctx, 'I − I_g', xA + 8, yB - 9, { it: 1, b: 1, fs: 12.5, c: ORA });
+      // same p.d. (between the branches)
+      if (!c.alone) {
+        const mc = st === 4 ? VIO : 'rgba(106,99,236,.75)';
+        text(ctx, 'same p.d. across both', (xA + xB) / 2, yM - 3, { a: 'center', fs: 11, b: st === 4 ? 1 : 0, c: mc });
+        rt(ctx, 'I_gR_g = (I − I_g)R_s', (xA + xB) / 2, yM + 13, { a: 'center', fs: 11.5, it: 1, b: st === 4 ? 1 : 0, c: mc });
+      }
+      // moving charges (conventional current)
+      dots(ctx, pin, D.in, ORA); dots(ctx, ptop, D.top, VIO, [gx, yT]); if (!c.alone) dots(ctx, pbot, D.bot, ORA); dots(ctx, pout, D.out, ORA);
+      D.in += v * dt; D.out += v * dt; D.top += v * vis * dt; D.bot += v * (1 - vis) * dt;
+      // how the current divides
+      const y0 = 232, bx = 18, bw = cw - 36;
+      text(ctx, 'How the current divides at A', bx, y0, { b: 1, fs: 12.5 });
+      const gw = Math.max(c.alone ? bw : 2, bw * (c.alone ? 1 : share));
+      rr(ctx, bx, y0 + 10, bw, 22, 6); ctx.fillStyle = 'rgba(242,102,27,.85)'; ctx.fill();
+      ctx.save(); rr(ctx, bx, y0 + 10, bw, 22, 6); ctx.clip(); ctx.fillStyle = VIO; ctx.fillRect(bx, y0 + 10, gw, 22); ctx.restore();
+      if (c.alone) { rt(ctx, `all of it flows through G: at most I_g = 1.0 mA`, bx, y0 + 52, { fs: 11.5, b: 1, c: VIO }); return; }
+      const pg = share * 100, dec = Math.max(0, 1 - Math.floor(Math.log10(pg)));
+      rt(ctx, `through G: I_g = ${fA(c.ig)} (${pg.toFixed(dec)}%)`, bx, y0 + 52, { fs: 11.5, b: 1, c: VIO });
+      rt(ctx, `through the shunt: I − I_g = ${fA(c.ish)} (${(100 - pg).toFixed(dec)}%)`, bx, y0 + 70, { fs: 11.5, b: 1, c: '#C2410C' });
+      rt(ctx, `p.d. across G = p.d. across the shunt = ${fV(c.Vab)}`, bx, y0 + 88, { fs: 11.5, c: COL.sub });
+      if (share < 0.08) text(ctx, `(dots in G drawn more often than real: really 1 in ${Math.round(1 / share)})`, bx, y0 + 106, { fs: 10.5, c: COL.sub });
+    }
+    function drawVolt(ctx, cw, c, st, v, dt) {
+      const yC = 82, xP = 56, xQ = cw - 22, span = xQ - xP;
+      const gx = xP + span * 0.2, rgx = xP + span * 0.38, rgw = 40, rmx = xP + span * 0.71, rmw = Math.max(70, span * 0.28);
+      dashBox(ctx, gx - 26, yC - 40, rmx + rmw / 2 + 14 - (gx - 26), 82, c.alone ? 'galvanometer' : 'voltmeter', st === 5);
+      if (st === 1) glow(ctx, gx - 22, yC - 30, rgx + rgw / 2 - gx + 30, 70);
+      if (st === 2) glow(ctx, rmx - rmw / 2 - 8, yC - 14, rmw + 16, 50);
+      if (st === 3) glow(ctx, xP - 10, yC - 11, span + 20, 22);
+      const path = [[xP, yC], [xQ, yC]];
+      wire(ctx, [[xP, yC], [rmx - rmw / 2, yC]]); wire(ctx, [[rmx + rmw / 2, yC], [xQ, yC]]);
+      if (c.alone) { wire(ctx, [[rmx - rmw / 2, yC], [rmx - rmw / 2, yC - 22], [rmx + rmw / 2, yC - 22], [rmx + rmw / 2, yC]]); }
+      gsym(ctx, gx, yC); res(ctx, rgx, yC, rgw); res(ctx, rmx, yC, rmw, c.alone);
+      term(ctx, xP, yC); term(ctx, xQ, yC);
+      text(ctx, 'P', xP - 10, yC + 5, { a: 'right', b: 1, fs: 13 }); text(ctx, 'Q', xQ + 3, yC - 10, { a: 'center', b: 1, fs: 13 });
+      text(ctx, 'galvanometer', gx, yC + 32, { a: 'center', fs: 11, c: COL.sub });
+      rt(ctx, 'R_g = 50 Ω', rgx, yC - 14, { a: 'center', fs: 11.5 });
+      if (c.alone) text(ctx, 'multiplier: not connected yet', rmx, yC + 32, { a: 'center', fs: 11, c: COL.sub });
+      else rt(ctx, `multiplier R_m = ${fR(c.Rm)}`, rmx, yC + 32, { a: 'center', fs: 11.5, b: 1 });
+      rt(ctx, 'I_g', xP + 6, yC - 10, { it: 1, b: 1, fs: 12.5, c: VIO });
+      // the p.d. being measured
+      const ya = yC + 62; arrow(ctx, (xP + xQ) / 2, ya, xP + 4, ya, COL.sub, 1.4, 7); arrow(ctx, (xP + xQ) / 2, ya, xQ - 4, ya, COL.sub, 1.4, 7);
+      ctx.font = '12px Inter'; const lab = `V = ${fV(c.V)}  (p.d. being measured)`; const tw = ctx.measureText(lab).width + 12;
+      ctx.fillStyle = '#F7F8F0'; ctx.fillRect((xP + xQ) / 2 - tw / 2, ya - 9, tw, 18); rt(ctx, lab, (xP + xQ) / 2, ya + 4, { a: 'center', fs: 12, it: 0, b: 1 });
+      // moving charges: the same small current all the way through
+      const pv = c.alone ? [[xP, yC], [rmx - rmw / 2, yC], [rmx - rmw / 2, yC - 22], [rmx + rmw / 2, yC - 22], [rmx + rmw / 2, yC], [xQ, yC]] : path;
+      dots(ctx, pv, D.v, VIO, [gx, yC]);
+      D.v += v * 0.45 * dt;
+      // potential along the voltmeter
+      const gy0 = 220, gy1 = 340, top = c.alone ? Ig * Rg : c.full, Y = x => gy1 - (gy1 - gy0) * x / top;
+      text(ctx, 'How the p.d. divides along the voltmeter', 18, 186, { b: 1, fs: 12.5 });
+      if (st === 4) glow(ctx, rmx - rmw / 2 - 8, gy0 - 8, rmw + 16, gy1 - gy0 + 16);
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(xP, gy0 - 6); ctx.lineTo(xP, gy1); ctx.lineTo(xQ, gy1); ctx.stroke();
+      text(ctx, 'potential', xP + 4, gy0 - 8, { fs: 10.5, c: COL.sub }); text(ctx, '0', xP - 5, gy1 + 4, { a: 'right', fs: 10.5, c: COL.sub });
+      ctx.strokeStyle = 'rgba(90,97,112,.35)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+      [rgx - rgw / 2, rgx + rgw / 2, rmx - rmw / 2, rmx + rmw / 2].forEach(x => { ctx.beginPath(); ctx.moveTo(x, yC + 9); ctx.lineTo(x, gy1); ctx.stroke(); });
+      ctx.setLineDash([]);
+      const V = c.V, VG = c.VG, xm0 = c.alone ? rmx - rmw / 2 : rmx - rmw / 2, xm1 = rmx + rmw / 2;
+      const pts = [[xP, Y(V)], [rgx - rgw / 2, Y(V)], [rgx + rgw / 2, Y(V - VG)], [xm0, Y(V - VG)], [xm1, Y(0)], [xQ, Y(0)]];
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+      ctx.lineCap = 'round'; ctx.lineWidth = 4;
+      ctx.strokeStyle = VIO; ctx.beginPath(); ctx.moveTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.stroke();
+      if (!c.alone) { ctx.strokeStyle = ORA; ctx.beginPath(); ctx.moveTo(pts[3][0], pts[3][1]); ctx.lineTo(pts[4][0], pts[4][1]); ctx.stroke(); }
+      text(ctx, fV(V), xP - 5, Y(V) + 4, { a: 'right', fs: 10.5, b: 1, c: COL.ink });
+      // labels for the two drops
+      rt(ctx, `drop across G: I_gR_g = ${fV(VG)}`, rgx - rgw / 2, Y(V) - 8, { fs: 11, b: 1, c: VIO });
+      if (!c.alone && V > 0) {
+        const lab = `drop across R_m = ${fV(c.VRm)}`, ly = Math.min(gy1 - 8, Y(c.VRm / 2) + 4); ctx.font = '700 11px Inter'; const lw = ctx.measureText(lab).width + 8;
+        ctx.fillStyle = '#F7F8F0'; ctx.fillRect(xm0 - 10 - lw, ly - 11, lw, 15); rt(ctx, lab, xm0 - 10, ly, { fs: 11, b: 1, c: '#C2410C', a: 'right' });
+      }
+    }
+
+    loop(cv, dt => { S.nd += (S.p - S.nd) * Math.min(1, dt * 5); S.adv = S.play ? dt : 0; draw(); });
+    new ResizeObserver(() => draw()).observe(root);
+    buildRanges(); setLabel(); showStep(); draw();
   });
 })();
