@@ -207,6 +207,12 @@ ${sim('inductor', 'Switching on an inductor', 'Close the switch and watch the cu
 ${example('18.4.1', `How much energy is stored in a 0.085 H inductor carrying 2.5 A?`, steps([`<i>U</i> = ½<i>LI</i><sup>2</sup> = ½(0.085)(2.5)<sup>2</sup> = <b>0.27 J</b>`]))}
 ${example('18.4.2', `A steady current of 2.5 A in a coil of 500 turns produces a flux of 1.4 × 10<sup>−4</sup> Wb through each turn. Find (a) the average back e.m.f. if the current is stopped in 0.080 s, (b) the inductance, (c) the energy stored at 2.5 A.`,
   steps([`(a) |${eps}| = <i>N</i>${fr('ΔΦ', 'Δ<i>t</i>')} = (500)${fr('1.4 × 10<sup>−4</sup>', '0.080')} = <b>0.88 V</b>`, `(b) <i>L</i> = ${fr('<i>N</i>Φ', '<i>I</i>')} = ${fr('(500)(1.4 × 10<sup>−4</sup>)', '2.5')} = <b>2.8 × 10<sup>−2</sup> H</b>`, `(c) <i>U</i> = ½<i>LI</i><sup>2</sup> = ½(0.028)(2.5)<sup>2</sup> = <b>8.8 × 10<sup>−2</sup> J</b>`]))}
+<div id="ls-17-vid-selfind" style="break-inside:avoid;">
+${h4('Watch: Self-induction and back e.m.f.')}
+<p>A 3D animation of 18.3 and this section: how a coil’s own changing current changes the flux linking it, Lenz’s law and the back e.m.f., switching a coil on and off (the two-lamp demonstration and the spark at the switch), self-inductance <i>L</i> = <i>N</i>Φ/<i>I</i> and ε = −<i>L</i> d<i>I</i>/d<i>t</i>, the growth and decay of current in an <i>RL</i> circuit with time constant τ = <i>L</i>/<i>R</i>, <i>L</i> = μ<sub>0</sub><i>N</i><sup>2</sup><i>A</i>/<i>l</i> for a solenoid, the energy ½<i>LI</i><sup>2</sup>, and a full worked example.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="DrLCwQfI8n8" aria-label="Play video: Self-induction and back e.m.f."><img src="https://i.ytimg.com/vi/DrLCwQfI8n8/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Self-induction and back e.m.f. · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=DrLCwQfI8n8" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('17-5', '18.5 Mutual induction', `
