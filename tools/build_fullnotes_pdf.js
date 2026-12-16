@@ -5,8 +5,10 @@
 //   'teacher' builds the teacher's edition into downloads/teacher/: the same notes with the full worked solution
 //   (solutions/sN.js) under every exercise. These PDFs are linked only from the Teacher Dashboard.
 //   env FONTS = path to @fontsource (inter, oswald, newsreader, dancing-script)
+//   optional npm package qrcode: a video whose thumbnail cannot load is printed as a QR code of its YouTube link
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+let QR = null; try { QR = require('qrcode'); } catch (e) { /* optional: without it, a video whose thumbnail can't load stays a dark box */ }
 const TEACHER = process.argv[3] === 'teacher';
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'downloads', TEACHER ? 'teacher' : 'fullnotes');
 const URL = process.env.PHYSIQ_URL || 'http://localhost:8766/physiq/index.html';
@@ -45,6 +47,12 @@ body{margin:0 !important;padding:0 !important;-webkit-print-color-adjust:exact;p
 #pdf .sm-ro{display:flex !important;flex-wrap:wrap;gap:6px;justify-content:center;width:100%;}
 #pdf .sm-ro>div{flex:0 1 auto;min-width:110px;margin:0 !important;}
 #pdf .pdf-simnote{font-size:12px;color:#5A6170;margin:6px 0 0;text-align:center;}
+#pdf .pdf-qr{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1.5px solid #D8DCE6;border-radius:12px;background:#fff;}
+#pdf .pdf-qr-code{flex:0 0 118px;width:118px;height:118px;}
+#pdf .pdf-qr-code svg{display:block;width:100%;height:100%;}
+#pdf .pdf-qr-t{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#3A4050;}
+#pdf .pdf-qr-t b{font-size:15px;color:#141824;}
+#pdf .pdf-qr-u{font-size:12px;color:#6b7280;}
 #pdf .ls-svg{max-height:340px;}
 #pdf .xs-sol{break-inside:auto;} #pdf .xs-line{break-inside:avoid;} #pdf .ls-exer li{break-inside:auto;}
 .pdf-cover{break-after:page;height:263mm;background:#1D2B1F;color:#fff;border-radius:18px;padding:22mm 18mm;box-sizing:border-box;position:relative;overflow:hidden;font-family:Inter,sans-serif;}
@@ -118,6 +126,27 @@ body{margin:0 !important;padding:0 !important;-webkit-print-color-adjust:exact;p
       document.body.innerHTML = `<style>${css}</style><div id="pdf"><div id="notes-content">${cover || ''}${list.map(c => `<div class="pdf-ch">${c.html}</div>`).join('')}</div></div>`;
     }, { list, css: PRINT_CSS, cover });
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
+    // a video whose thumbnail can't load would print as a dark box: show a QR code of its YouTube link instead
+    const noThumb = await p.evaluate(async () => {
+      const imgs = [...document.querySelectorAll('#pdf .rl-vid .rl-play[data-rl-play] img')];
+      imgs.forEach(i => { i.loading = 'eager'; });
+      await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 8000); })));
+      return [...new Set(imgs.filter(i => !i.naturalWidth).map(i => i.closest('.rl-play').dataset.rlPlay))];
+    });
+    if (noThumb.length && !QR) console.warn('  no thumbnail for', noThumb.join(' '), '(install the qrcode package to print QR codes instead)');
+    if (noThumb.length && QR) {
+      const svgs = {};
+      for (const id of noThumb) svgs[id] = await QR.toString('https://youtu.be/' + id, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' });
+      await p.evaluate(svgs => {
+        document.querySelectorAll('#pdf .rl-vid .rl-play[data-rl-play]').forEach(b => {
+          const id = b.dataset.rlPlay; if (!svgs[id]) return;
+          const d = document.createElement('div'); d.className = 'pdf-qr';
+          d.innerHTML = `<div class="pdf-qr-code">${svgs[id]}</div><div class="pdf-qr-t"><b>Scan to watch</b><span>Point your phone camera at the code to open this video on YouTube.</span><span class="pdf-qr-u">youtu.be/${id}</span></div>`;
+          b.replaceWith(d);
+        });
+      }, svgs);
+      console.log('  QR code instead of thumbnail:', noThumb.join(' '));
+    }
     await p.emulateMedia({ media: 'screen' });
     await p.pdf({
       path: path.join(OUT, file), format: 'A4', printBackground: true, displayHeaderFooter: true,
