@@ -144,6 +144,12 @@ ${steps([`<i>P</i> = <i>IV</i> = <i>I</i><sub>0</sub> cos ω<i>t</i> × <i>V</i>
 ${example('19.3.1', `An 8.00 μF capacitor is connected to a 150 V (r.m.s.), 60.0 Hz supply. Find the capacitive reactance, the r.m.s. current and the peak current.`,
   steps([`<i>X</i><sub>C</sub> = ${fr('1', '2π<i>fC</i>')} = ${fr('1', '2π(60.0)(8.00 × 10<sup>−6</sup>)')} = <b>332 Ω</b>`, `<i>I</i><sub>rms</sub> = ${fr('150', '332')} = <b>0.452 A</b>; <i>I</i><sub>0</sub> = ${sq('2')}(0.452) = <b>0.639 A</b>`]))}
 ${sim('acphase', 'R, L or C on an a.c. supply', 'Choose a resistor, an inductor or a capacitor. The rotating phasors and the graphs show the phase of the current against the voltage; the power curve shows why only the resistor uses energy on average. Change the frequency and watch the reactance.')}
+<div id="ls-18-vid-acrms" style="break-inside:avoid;">
+${h4('Watch: r.m.s. values and phase in R, L and C')}
+<p>A 3D animation of Sections 19.1 to 19.3: what "240 V" on the mains really means, the rotating phasor behind a sinusoidal current, where the r.m.s. value <i>I</i><sub>0</sub>/√2 comes from, why the current is in phase with the voltage in a resistor, lags by 90° in an inductor and leads by 90° in a capacitor, why the average power in a pure inductor or capacitor is zero, and how <i>X</i><sub>L</sub> and <i>X</i><sub>C</sub> change with frequency (CIVIL).</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="koLY2qe6GGk" aria-label="Play video: r.m.s. values and phase in R, L and C"><img src="https://i.ytimg.com/vi/koLY2qe6GGk/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>AC r.m.s. values and phase in R, L and C with phasors · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=koLY2qe6GGk" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 ${exercises('Exercise: single elements', [
   { q: `At what frequency does a 2.0 μF capacitor have a reactance of 400 Ω?`, a: `<i>f</i> = 1/(2π<i>X</i><sub>C</sub><i>C</i>) = <b>199 Hz</b>` },
   { q: `The frequency of the supply to a pure inductor is doubled while the r.m.s. voltage stays the same. What happens to the r.m.s. current?`, a: `<i>X</i><sub>L</sub> = 2π<i>fL</i> doubles, so the current is <b>halved</b>.` },
