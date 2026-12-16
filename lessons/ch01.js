@@ -210,6 +210,12 @@ ${stpm('STPM Practice 1.3 · Question 3', `In a cooling experiment the initial t
   steps([`Δθ = θ<sub>1</sub> − θ<sub>2</sub> = 75.5 − 28.0 = 47.5 °C`, `For subtraction the absolute uncertainties add: 0.5 + 0.5 = 1.0 °C`, `<b>Δθ = (47.5 ± 1.0) °C</b>`]))}
 ${pq('STPM specimen question', `In determining the density of a solid sphere, a student measures its diameter and its mass. The percentage errors in the diameter and the mass are 2.0% and 3.0% respectively. What is the percentage error in the density of the sphere?`, ['5.0%', '8.0%', '9.0%', '11%'], 2,
   steps([`ρ = ${fr('<i>m</i>', '<i>V</i>')} and <i>V</i> = ${fr('4', '3')}π<i>r</i><sup>3</sup>. Since <i>r</i> = <i>d</i>/2, <i>V</i> ∝ <i>d</i><sup>3</sup>, so ρ ∝ ${fr('<i>m</i>', '<i>d</i><sup>3</sup>')}`, `${fr('Δρ', 'ρ')} = ${fr('Δ<i>m</i>', '<i>m</i>')} + 3${fr('Δ<i>d</i>', '<i>d</i>')} = 3.0% + 3(2.0%) = <b>9.0%</b>`]))}
+<div id="ls-1-3-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Uncertainties in measurements</h4>
+<p>A 3D animation of this section: two students measure <i>g</i> with a simple pendulum, the absolute and fractional uncertainties in <i>l</i> and <i>T</i>, why timing 20 oscillations is better than timing one, and why the squared term counts twice in the fractional uncertainty of <i>g</i> = 4π<sup>2</sup><i>l</i>/<i>T</i><sup>2</sup>.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="_8grBWMpaj4" aria-label="Play video: Uncertainties in measurements"><img src="https://i.ytimg.com/vi/_8grBWMpaj4/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Uncertainties in Measurements – Why the Squared Term Counts Twice · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=_8grBWMpaj4" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('1-tips', 'STPM examination tips', two(

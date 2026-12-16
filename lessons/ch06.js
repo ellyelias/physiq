@@ -135,6 +135,12 @@ ${example('6.4.5', `A boy of mass 70 kg is in a lift moving upward with accelera
   eq(`<i>ma</i> = <i>R</i> − <i>mg</i> ⇒ <i>R</i> = <i>m</i>(<i>g</i> + <i>a</i>) = 70(9.81 + 2) = <b>826.7 N</b> (he feels heavier)`))}
 ${example('6.4.6', `A 70 kg boy weighs himself in a lift descending with acceleration <i>a</i>. His apparent weight is only 600 N. Find <i>a</i>.`,
   eq(`<i>ma</i> = <i>mg</i> − <i>R</i> ⇒ <i>a</i> = ${fr('<i>mg</i> − <i>R</i>', '<i>m</i>')} = ${fr('70(9.81) − 600', '70')} = <b>1.23 m s<sup>−2</sup></b>`))}
+<div id="ls-6-4-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Satellite motion</h4>
+<p>A 3D animation of this section: gravity provides the centripetal force, <i>v</i> = √(<i>GM</i>/<i>r</i>) and <i>T</i><sup>2</sup> ∝ <i>r</i><sup>3</sup>, the conditions for a geostationary orbit and its radius (about 4.22 × 10<sup>7</sup> m), and why astronauts in orbit are apparently weightless.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="D4JSYZ34Tro" aria-label="Play video: Satellite motion"><img src="https://i.ytimg.com/vi/D4JSYZ34Tro/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Satellite Motion – Geostationary Orbit and Weightlessness · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=D4JSYZ34Tro" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('6-5', '6.5 Escape velocity', `

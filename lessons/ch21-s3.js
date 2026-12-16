@@ -131,6 +131,12 @@ ${example('21.4.3', `The speed of waves in a guitar string is 425 ${ms}. Find th
   steps([`λ = 2<i>L</i> = 2(0.765) = 1.53 m`, `<i>f</i> = <i>v</i>/λ = 425/1.53 = <b>278 Hz</b>`]))}
 ${example('21.4.4', `Find the length of guitar string needed to produce a fundamental frequency of 256 Hz, if the speed of waves in the string is 405 ${ms}.`,
   steps([`λ = <i>v</i>/<i>f</i> = 405/256 = 1.58 m`, `<i>L</i> = λ/2 = <b>0.791 m</b>`]))}
+<div id="ls-21-4-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Standing waves</h4>
+<p>A 3D animation of this section: two progressive waves travelling in opposite directions superpose to form a stationary wave, <i>y</i> = 2<i>A</i> cos <i>kx</i> sin ω<i>t</i>, nodes and antinodes, stationary and progressive waves compared, and the guitar string and the pipe closed at one end.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="DPzWK_gv0ug" aria-label="Play video: Standing waves"><img src="https://i.ytimg.com/vi/DPzWK_gv0ug/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Standing Waves – How a Stationary Wave Forms · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=DPzWK_gv0ug" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('20-5', '21.5 Electromagnetic waves', `

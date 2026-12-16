@@ -122,6 +122,12 @@ ${example('24.4.2', `Glass lenses (<i>n</i> = 1.50) are coated with a thin layer
   steps([`Both reflections are from a denser medium (air → MgF₂, MgF₂ → glass): two phase changes, which cancel.`, `For no reflection, destructive: 2<i>nt</i> = (<i>m</i> + ½)λ. Minimum, <i>m</i> = 0: <i>t</i> = ${fr('λ', '4<i>n</i>')} = ${fr('550', '4(1.38)')} = <b>99.6 nm</b>`]))}
 ${example('24.4.3', `A thin oil film (<i>n</i> = 1.45) floats on water (<i>n</i> = 1.33). Viewed from above at normal incidence, it strongly reflects light of 600 nm and no other visible wavelength. What is the minimum thickness of the film?`,
   steps([`Top: air → oil (phase change). Bottom: oil → water, a less dense medium (no phase change). One phase change.`, `Bright: 2<i>nt</i> = (<i>m</i> + ½)λ ⇒ <i>t</i><sub>min</sub> = ${fr('λ', '4<i>n</i>')} = ${fr('600', '4(1.45)')} = <b>103 nm</b>`]))}
+<div id="ls-24-4-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Interference in a thin film</h4>
+<p>A 3D animation of this section: the two rays reflected from a soap film, the phase change of π on reflection at a denser medium, the optical path difference 2<i>nt</i>, the conditions for bright and dark reflection, a worked example, and why a very thin film looks black.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="OlpJBfsO-x0" aria-label="Play video: Interference in a thin film"><img src="https://i.ytimg.com/vi/OlpJBfsO-x0/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Interference in a Thin Film – Why Soap Bubbles Are Coloured · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=OlpJBfsO-x0" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('23-5', '24.5 Diffraction by a single slit', `

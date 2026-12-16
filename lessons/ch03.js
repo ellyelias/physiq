@@ -180,6 +180,12 @@ ${card('Additional example (syllabus 3.3(c)) · collision in two dimensions', `A
     L(20, 90, 110, 90, 'k', 'e', { w: 2.4 }) + T(65, 82, '5.0 m/s', { fs: 12 }) + dot(130, 90, 12, '#BDE3E8') + T(130, 94, 'A', { fs: 11, b: 1 }) + dot(160, 90, 14, '#9CCF4A') + T(160, 94, 'B', { fs: 11, b: 1 }) +
     L(170, 80, 270, 22, 'v', 'e', { w: 2.4 }) + T(278, 22, 'A: 3.0 m/s', { fs: 12, a: 'start', c: C.v }) + T(212, 70, '30°', { fs: 11 }) +
     L(180, 100, 280, 160, 'r', 'e', { w: 2.4 }) + T(286, 162, 'B: ?', { fs: 12, a: 'start', c: C.r }) + L(150, 90, 300, 90, 's', '', { d: '3 3', w: 1 }))))}
+<div id="ls-3-3-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Elastic and inelastic collisions</h4>
+<p>A 3D animation of this section: momentum is conserved in every collision, a Newton’s cradle (elastic) compared with a car crash (inelastic), where the lost kinetic energy goes, and how airbags and crumple zones use <i>F</i> = Δ<i>p</i>/Δ<i>t</i>.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="C1BoJ0EWYeQ" aria-label="Play video: Elastic and inelastic collisions"><img src="https://i.ytimg.com/vi/C1BoJ0EWYeQ/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Elastic and Inelastic Collisions – Momentum Always Conserved · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=C1BoJ0EWYeQ" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('3-3', '3.4 Frictional forces', `

@@ -391,6 +391,12 @@ ${exercises('Exercises: projectile motion', [
   { q: `An object is thrown at 37° with the horizontal from a bridge 20.0 m above a river, with initial speed 30.0 m/s. Calculate (a) the time of flight, (b) the horizontal range, (c) the final velocity at impact.`, a: `(a) 4.57 s &nbsp; (b) 110 m &nbsp; (c) 35.9 m/s, 48.1° below the horizontal` },
   { q: `An arrow is fired at 45 m/s at 30° above the horizontal. Calculate (a) its maximum height, (b) how long it takes to reach the maximum height, (c) how long it takes to return to the same horizontal level as it started, (d) the horizontal distance travelled to the point of return in (c).`, a: `(a) 25.8 m &nbsp; (b) 2.3 s &nbsp; (c) 4.6 s &nbsp; (d) 179 m` },
   { q: `A ball is thrown upward at 30° to the horizontal and lands on the top edge of a building 20 m away. The top edge is 5.0 m above the throwing point. How fast was the ball thrown?`, a: `20 m/s` }])}
+<div id="ls-2-2-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Projectiles</h4>
+<p>A 3D animation of this section: a dropped ball and a ball fired sideways land together, because the horizontal and vertical motions are independent. Constant horizontal velocity, vertical acceleration <i>g</i>, the components <i>u</i> cos θ and <i>u</i> sin θ, why <i>v</i><sub>y</sub> = 0 at the highest point, and the maximum height, time of flight and range.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="43maPGPMOQc" aria-label="Play video: Projectiles"><img src="https://i.ytimg.com/vi/43maPGPMOQc/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Projectiles – A Ball Doing Two Things at Once · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=43maPGPMOQc" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 </section>
 
 <section class="ls-sec" id="ls-2-2-air">

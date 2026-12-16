@@ -76,6 +76,12 @@ ${example('25.1.5', `A graph of <i>K</i><sub>max</sub> against frequency for a m
   steps([`(a) <i>W</i> = <i>hf</i><sub>0</sub> = (6.63 × 10<sup>−34</sup>)(4.8 × 10<sup>14</sup>) = <b>3.18 × 10<sup>−19</sup> J</b>`, `(b) λ<sub>0</sub> = <i>c</i>/<i>f</i><sub>0</sub> = <b>6.25 × 10<sup>−7</sup> m</b>`]))}
 ${h4('Photovoltaic effect in a solar cell')}
 ${ul([`The <b>photovoltaic effect</b> is the production of an e.m.f. across a p–n junction of a semiconductor when it absorbs light.`, `A photon with energy at least equal to the band gap is absorbed near the junction and creates an electron–hole pair.`, `The electric field at the junction separates the electrons (to the n side) and holes (to the p side) before they recombine, so an e.m.f. appears across the cell and drives a current in an external circuit.`, `Unlike the photoelectric effect, no electron leaves the material: the charge carriers are collected inside the cell. Solar cells convert light energy directly into electrical energy with no moving parts; many cells form a solar panel.`])}
+<div id="ls-25-1-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Photons and the photoelectric effect</h4>
+<p>A 3D animation of this section: why the wave theory cannot explain the photoelectric effect, photon energy <i>E</i> = <i>hf</i>, the work function, Einstein’s equation <i>hf</i> = φ + <i>K</i><sub>max</sub>, the threshold frequency and stopping potential, and why frequency, not intensity, decides whether electrons are emitted.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="piwOWMKVLzA" aria-label="Play video: Photons and the photoelectric effect"><img src="https://i.ytimg.com/vi/piwOWMKVLzA/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Photons – Why Bright Red Light Can’t Free an Electron · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=piwOWMKVLzA" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('24-2', '25.2 Wave–particle duality', `

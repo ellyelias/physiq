@@ -95,6 +95,12 @@ ${example('7.3.11', `A wheel turns with constant angular acceleration 0.45 rad s
 ${exercises('Exercises: uniform angular acceleration', [
   { q: `The angular speed of a disc decreases uniformly from 12.00 to 4.00 rad s<sup>−1</sup> in 16.0 s. Calculate the angular acceleration and the number of revolutions made in this time.`, a: `α = −0.500 rad s<sup>−2</sup>; θ = ½(12 + 4)(16) = 128 rad = 20.4 rev` },
   { q: `A flywheel of radius 0.08 m speeds up from 5 rpm to 11 rpm in 100 s. Calculate (a) its angular acceleration, (b) the tangential acceleration of a point on the rim.`, a: `(a) 6.3 × 10<sup>−3</sup> rad s<sup>−2</sup> &nbsp; (b) <i>a</i><sub>t</sub> = α<i>r</i> = 5.04 × 10<sup>−4</sup> m s<sup>−2</sup>` }])}
+<div id="ls-7-3-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Torque and angular acceleration</h4>
+<p>A 3D animation of this section: τ = <i>I</i>α built from one small piece of a pulley, then the falling mass and pulley problem solved with <i>mg</i> − <i>T</i> = <i>ma</i>, <i>Tr</i> = <i>I</i>α and <i>a</i> = <i>r</i>α.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="YZug2QCF-HY" aria-label="Play video: Torque and angular acceleration"><img src="https://i.ytimg.com/vi/YZug2QCF-HY/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Torque and Angular Acceleration – Why τ = Iα · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=YZug2QCF-HY" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('7-4', '7.4 Angular momentum and its conservation', `

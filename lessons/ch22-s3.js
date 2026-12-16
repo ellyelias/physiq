@@ -164,6 +164,12 @@ ${card('STPM 2022', `An ambulance moves at 42 ${ms} and sounds its siren at 960 
 ${exercises('Exercise: Doppler effect and beats', [
   { q: `O is a stationary observer. Source S moves away from O towards a wall T at 20 ${ms}; its frequency is 100 Hz. (<i>v</i> = 340 ${ms}) Find (a) the wavelength in front of and behind the source (ignore the wall), (b) the frequency O hears directly from S, (c) the frequency O hears after reflection from T, (d) the beat frequency O hears.`, f: fig(F.wall()),
     a: `(a) in front: (340 − 20)/100 = 3.2 m; behind: (340 + 20)/100 = 3.6 m &nbsp; (b) 100 × 340/360 = 94 Hz &nbsp; (c) 100 × 340/320 = 106 Hz &nbsp; (d) 106 − 94 = 12 Hz` }])}
+<div id="ls-22-5-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Doppler effect</h4>
+<p>A 3D animation of this section: the wavefronts of a moving siren squash in front and stretch out behind, giving <i>f</i>′ = <i>vf</i>/(<i>v</i> − <i>u</i><sub>s</sub>) as the source approaches and <i>f</i>′ = <i>vf</i>/(<i>v</i> + <i>u</i><sub>s</sub>) as it moves away, with a worked example.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="tfH0VgyzWnA" aria-label="Play video: Doppler effect"><img src="https://i.ytimg.com/vi/tfH0VgyzWnA/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Doppler Effect – Why the Ambulance Siren Pitch Drops · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=tfH0VgyzWnA" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 `;
   window.PhysiQLessons.register('LESSON-S3-22', { html: () => S });

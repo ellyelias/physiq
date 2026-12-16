@@ -71,6 +71,12 @@ ${table(['Material', '<i>Y</i> / 10<sup>10</sup> Pa'], [['Aluminium', '6.9'], ['
 ${h4('Young’s modulus and Hooke’s law for a wire')}
 ${steps([`Young’s modulus: <i>Y</i> = ${fr('<i>Fl</i><sub>0</sub>', '<i>Ae</i>')} ⇒ <i>F</i> = (${fr('<i>YA</i>', '<i>l</i><sub>0</sub>')})<i>e</i> <span class="ls-tag">(i)</span>`, `Hooke’s law: <i>F</i> = <i>ke</i> <span class="ls-tag">(ii)</span>`, `Comparing (i) and (ii):`])}
 ${key(`<i>k</i> = ${fr('<i>YA</i>', '<i>l</i><sub>0</sub>')}`, 'force constant (spring constant) of the wire')}
+<div id="ls-9-2-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Force–extension and stress–strain graphs</h4>
+<p>A 3D animation of this section: a copper wire loaded until it breaks, with a look at its atoms at the limit of proportionality, elastic limit, yield point, ultimate tensile stress and breaking point, then the stress–strain graph and the Young modulus.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="Q1E6EdPjV2Y" aria-label="Play video: Force–extension and stress–strain graphs"><img src="https://i.ytimg.com/vi/Q1E6EdPjV2Y/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Force–Extension and Stress–Strain Graphs · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=Q1E6EdPjV2Y" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('9-3', '9.3 Strain energy', `

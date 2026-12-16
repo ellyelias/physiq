@@ -152,6 +152,12 @@ ${example('26.3.6', `Compare the energy released per nucleon in the fusion ${nuc
   steps([`Fusion: 22.36/8 = 2.80 MeV per nucleon. Fission: 188.16/237 = 0.794 MeV per nucleon.`, `Fusion releases about <b>3.5 times</b> more energy per nucleon.`]))}
 ${h4('Nuclear waste disposal')}
 ${table(['Waste', 'Disposal'], [['Low-level (gloves, clothing, tools)', 'sealed in drums and buried in shallow engineered landfill sites'], ['Intermediate-level', 'mixed with concrete or bitumen in steel containers, stored in deep vaults'], ['High-level (used fuel)', 'cooled for years under water, then sealed in thick steel and concrete casks for deep geological burial, away from groundwater and earthquake zones; some is reprocessed to recover uranium and plutonium']])}
+<div id="ls-26-3-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Fission and fusion</h4>
+<p>A 3D animation of this section: mass defect and binding energy, the binding energy per nucleon curve with its peak near iron-56, the fission of uranium-235 and the fusion of hydrogen, and why both release energy.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="kEMHnuNQhF8" aria-label="Play video: Fission and fusion"><img src="https://i.ytimg.com/vi/kEMHnuNQhF8/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Fission and Fusion on the Binding Energy Curve · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=kEMHnuNQhF8" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('25-4', 'Summary and exercises', `

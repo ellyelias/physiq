@@ -111,6 +111,12 @@ ${two(eq(`Top: <i>R</i> + <i>mg</i> = ${fr('<i>mv</i><sup>2</sup>', '<i>r</i>')}
 <p>A minimum speed (when <i>R</i> = 0) is needed to keep the car on the track: <i>v</i><sub>min</sub> = ${sq('<i>rg</i>')}.</p>
 ${example('5.3.9', `What minimum speed must a roller coaster have when upside down at the top of a loop of radius 8.0 m if the passengers are not to fall out?`,
   eq(`At the top, for <i>v</i><sub>min</sub>, <i>R</i> = 0: <i>v</i><sub>min</sub> = ${sq('<i>rg</i>')} = ${sq('(8.0)(9.81)')} = <b>8.9 m s<sup>−1</sup></b>`))}
+<div id="ls-5-3-vid" style="break-inside:avoid;">
+<h4 class="ls-h4">Watch: Centripetal force</h4>
+<p>A 3D animation of this section: a bucket of water swung in a vertical circle, why the tension is largest at the bottom and smallest at the top, the minimum speed at the top <i>v</i><sub>min</sub> = √(<i>rg</i>), and the same physics on a roller-coaster loop.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="-pfwT4FOX6E" aria-label="Play video: Centripetal force"><img src="https://i.ytimg.com/vi/-pfwT4FOX6E/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Centripetal Force – Why the String Goes Slack at the Top · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=-pfwT4FOX6E" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}`;
 
   // ---------- simulation: uniform circular motion ----------
