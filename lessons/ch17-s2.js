@@ -185,6 +185,12 @@ ${eq(`<i>qvB</i> = ${fr('<i>mv</i><sup>2</sup>', '<i>r</i>')} &nbsp;⇒&nbsp; <i
 ${ul([`A faster particle moves in a <b>larger</b> circle, but the <b>period does not depend on the speed</b>.`, `A positive and a negative charge with the same speed curve in opposite directions.`])}
 ${tip(`If v makes any other angle with B, the component of v along B is unchanged and the perpendicular component goes round in a circle, so the path is a helix (a spiral along B).`)}
 ${sim('qinb', 'A charge in a uniform magnetic field', 'Choose the sign of the charge, its speed and the flux density. Perpendicular to B it moves in a circle: watch the radius change with v and B while the time for one turn depends only on B. Then switch to "parallel to B".')}
+<div id="ls-16-vid-qinb" style="break-inside:avoid;">
+${h4('Video: charged particles in a magnetic field')}
+<p>A 3D walk-through of this section and of 17.6: <i>F</i> = <i>qvB</i> sin θ and Fleming’s left-hand rule, no force parallel to B, circular motion with <i>r</i> = <i>mv</i>/<i>qB</i>, why the force does no work and <i>T</i> = 2π<i>m</i>/<i>qB</i>, a worked example for a proton, the velocity selector (<i>v</i> = <i>E</i>/<i>B</i>) and Thomson’s <i>e</i>/<i>m</i> experiment.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="VkwVCFjnO3o" aria-label="Play video: Charged particles in a magnetic field"><img src="https://i.ytimg.com/vi/VkwVCFjnO3o/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Charged particles in a magnetic field · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=VkwVCFjnO3o" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 ${example('17.2.5', `A proton moves at 3.0 × 10<sup>5</sup> ${ms} perpendicular to a field of 0.020 T. Find (a) its kinetic energy, (b) the magnetic force on it, (c) the radius of its path, (d) the period. (<i>m</i><sub>p</sub> = 1.67 × 10<sup>−27</sup> kg)`,
   steps([`(a) <i>K</i> = ½<i>mv</i><sup>2</sup> = ½(1.67 × 10<sup>−27</sup>)(3.0 × 10<sup>5</sup>)<sup>2</sup> = <b>7.5 × 10<sup>−17</sup> J</b>`, `(b) <i>F</i> = <i>qvB</i> = (1.60 × 10<sup>−19</sup>)(3.0 × 10<sup>5</sup>)(0.020) = <b>9.6 × 10<sup>−16</sup> N</b>`, `(c) <i>r</i> = ${fr('<i>mv</i>', '<i>qB</i>')} = ${fr('(1.67 × 10<sup>−27</sup>)(3.0 × 10<sup>5</sup>)', '(1.60 × 10<sup>−19</sup>)(0.020)')} = <b>0.16 m</b>`, `(d) <i>T</i> = ${fr('2π<i>m</i>', '<i>qB</i>')} = ${fr('2π(1.67 × 10<sup>−27</sup>)', '(1.60 × 10<sup>−19</sup>)(0.020)')} = <b>3.3 × 10<sup>−6</sup> s</b>`]))}
 ${exercises('Exercise: force on a moving charge', [
@@ -245,6 +251,7 @@ ${example('17.5.2', `Two long parallel wires 5.0 cm apart attract each other wit
 `)}
 
 ${sec('16-6', '17.6 Determination of the ratio e/m', `
+<p style="break-inside:avoid;">🎬 <b>Video:</b> the velocity selector and Thomson’s experiment are animated in the <a href="https://www.youtube.com/watch?v=VkwVCFjnO3o&t=214s" target="_blank" rel="noopener">charged particles video (from 3:34) ↗</a>, also embedded in 17.2.</p>
 ${h4('Crossed electric and magnetic fields')}
 <p>When <b>E</b>, <b>B</b> and <b>v</b> are perpendicular to each other, the electric and magnetic forces on a charge are in opposite directions. If they are equal, the resultant force is zero and the charge goes <b>straight through, undeflected</b>.</p>
 ${eq(`<i>qE</i> = <i>qvB</i> &nbsp;⇒&nbsp; <i>v</i> = ${fr('<i>E</i>', '<i>B</i>')}`)}
