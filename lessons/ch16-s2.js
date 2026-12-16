@@ -131,6 +131,12 @@ ${two(`<p><b>Ammeter: shunt</b></p>${ul([`A small resistance <i>R</i><sub>s</sub
 ${example('16.3.3', `A galvanometer of resistance 50 Ω gives full-scale deflection for 1.0 mA. How can it be converted into (a) an ammeter reading up to 1.0 A, (b) a voltmeter reading up to 10 V?`,
   steps([`(a) <i>R</i><sub>s</sub> = ${fr('(1.0 × 10<sup>−3</sup>)(50)', '1.0 − 0.0010')} = <b>0.050 Ω</b>, connected in parallel`, `(b) <i>R</i><sub>m</sub> = ${fr('10', '1.0 × 10<sup>−3</sup>')} − 50 = <b>9950 Ω</b>, connected in series`]))}
 ${sim('meterconv', 'Galvanometer to ammeter or voltmeter', 'Watch the current divide at the shunt and the p.d. drop across the multiplier. Step through the explanation, change the full-scale reading, and see how the shunt or multiplier resistance changes.')}
+<div id="ls-15-vid-shunt" style="break-inside:avoid;">
+${h4('Watch: Shunt and multiplier')}
+<p>A 3D animation of this section: inside the moving-coil galvanometer, how a shunt in parallel lets most of the current bypass it to make an ammeter, how a multiplier in series takes most of the p.d. to make a voltmeter, deriving and calculating <i>R</i><sub>s</sub> and <i>R</i><sub>m</sub>, and why an ammeter needs a very small resistance and a voltmeter a very large one.</p>
+<div class="rl-vid" style="max-width:560px;margin:0 auto;"><button type="button" class="rl-play" data-rl-play="cVsafNrfg9s" aria-label="Play video: Shunt and multiplier"><img src="https://i.ytimg.com/vi/cVsafNrfg9s/hqdefault.jpg" alt="" loading="lazy"><span class="rl-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+<div class="rl-vcap"><span>Shunt and multiplier: galvanometer to ammeter and voltmeter · Cikgu Suhaili</span> <a href="https://www.youtube.com/watch?v=cVsafNrfg9s" target="_blank" rel="noopener">Open in YouTube ↗</a></div></div>
+</div>
 `)}
 
 ${sec('15-4', '16.4 Potentiometer and Wheatstone bridge', `
