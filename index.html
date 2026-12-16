@@ -594,7 +594,7 @@
         <button type="button" class="v2-cta" data-go="learn">Continue learning &rarr;</button>
       </div>
       <div class="hx" id="home-extras">
-        <a class="hx-b hx-rev" href="downloads/PhysiQ_Sem2_Final_Revision_Notes.pdf" target="_blank" rel="noopener"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></svg></span><span class="hx-t"><b>Sem 2 Final Revision</b><span>Revise before your Semester 2 exam: every chapter explained, worked examples from past years and video QR codes (PDF)</span></span><svg class="hx-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="hx-b hx-rev" id="hx-rev" href="downloads/PhysiQ_Sem2_Final_Revision_Notes.pdf" target="_blank" rel="noopener"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></svg></span><span class="hx-t"><b id="hx-rev-t">Sem 2 Final Revision</b><span id="hx-rev-s">Revise before your Semester 2 exam: every chapter explained, worked examples from past years and video QR codes (PDF)</span></span><svg class="hx-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         <button type="button" class="hx-b hx-fc" data-hx="flash"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/><path d="M7 11h6M7 15h4"/></svg></span><span class="hx-t"><b>Flashcards</b><span>Definitions and formulas · Semester 1, 2 and 3</span></span><svg class="hx-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <button type="button" class="hx-b hx-rw" data-hx="real"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><span class="hx-t"><b>Physics in Real Life</b><span>Real-world videos for every chapter · Semester 1, 2 and 3</span></span><svg class="hx-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
@@ -5320,8 +5320,19 @@ const SEM3_BATCH3_CH25 = [
     }catch(e){}
   }
 
+  // Home: Final Revision notes button follows the semester selector (student edition PDFs in downloads/)
+  const REV_NOTES = {'1':'downloads/PhysiQ_Sem1_Final_Revision_Notes.pdf','2':'downloads/PhysiQ_Sem2_Final_Revision_Notes.pdf'};
+  function updateRevButton(sem){
+    const a = document.getElementById('hx-rev'); if (!a) return;
+    const url = REV_NOTES[String(sem)];
+    a.style.display = url ? '' : 'none'; if (!url) return;
+    a.href = url;
+    document.getElementById('hx-rev-t').textContent = 'Sem ' + sem + ' Final Revision';
+    document.getElementById('hx-rev-s').textContent = 'Revise before your Semester ' + sem + ' exam: every chapter explained, worked examples from past years and video QR codes (PDF)';
+  }
   function applySemester(sem){
     currentSemester = sem;
+    try{ updateRevButton(sem); }catch(e){ console.error(e); }
     TOPICS = topicsForSemester(sem);
     updateMasthead(sem);
     try{ populateTopicSelects(); }catch(e){ console.error('populateTopicSelects failed', e); }
@@ -19778,7 +19789,8 @@ ${nf('dQ', 'dt')} = ${nf('390 × 4.0 × 10⁻⁴ × (100 − 79.6)', '0.10')} [1
   // teacher's Google Drive (shared only with teachers), never in this public site
   function renderTeacherNotes(){
     const box = $('#tnotes-list'); if (!box) return;
-    box.innerHTML = `<a class="qa-link" style="margin-bottom:8px;" href="https://drive.google.com/file/d/1il74bMtFpRe9179zB822iuTSOADB5_iZ/view" target="_blank" rel="noopener"><b>Sem 2 Final Revision Notes · Teacher's edition</b> (full step-by-step solutions; students get the same notes with working boxes from the Home page)</a>` +
+    box.innerHTML = `<a class="qa-link" style="margin-bottom:8px;" href="https://drive.google.com/file/d/1Z0Q-b2cNPQGXzoed7dgpvJcKimX6CWTM/view" target="_blank" rel="noopener"><b>Sem 1 Final Revision Notes · Teacher's edition</b> (full step-by-step solutions)</a>` +
+      `<a class="qa-link" style="margin-bottom:8px;" href="https://drive.google.com/file/d/1il74bMtFpRe9179zB822iuTSOADB5_iZ/view" target="_blank" rel="noopener"><b>Sem 2 Final Revision Notes · Teacher's edition</b> (full step-by-step solutions; students get the same notes with working boxes from the Home page)</a>` +
       `<a class="qa-link" href="https://drive.google.com/drive/folders/1gc9f6t-s6PM7FkQBJQTMt3YfxPoNek80" target="_blank" rel="noopener"><b>Open the teacher's edition folder (Google Drive)</b></a>`;
   }
   function initActivity(){
