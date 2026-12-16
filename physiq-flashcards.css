@@ -122,6 +122,10 @@
 .hx-b::after{content:"";position:absolute;right:-50px;top:-60px;width:150px;height:120px;border-radius:50%;border:14px solid rgba(255,255,255,.18);pointer-events:none;}
 .hx-fc{background:var(--violet-b);}
 .hx-rw{background:var(--orange-p);}
+.hx-rev{grid-column:1/-1;background:#1D2B1F;color:#fff;text-decoration:none;}
+.hx-rev .hx-ico{background:#D5DC3B;color:#26301A;}
+.hx-rev .hx-t b{color:#D5DC3B;}
+.hx-rev::after{border-color:rgba(156,187,53,.35);}
 .hx-ico{flex:none;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;}
 .hx-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .hx-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;position:relative;z-index:1;}
